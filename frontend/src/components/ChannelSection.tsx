@@ -1,6 +1,6 @@
 import { CHANNEL_LABELS } from '../config'
 import type { Channel, NewsItem } from '../types'
-import { ChevronRightIcon } from './Icons'
+import { ChevronRightIcon, WheatIcon } from './Icons'
 import NewsCard from './NewsCard'
 
 interface ChannelSectionProps {
@@ -23,20 +23,27 @@ export default function ChannelSection({
   limit = 5,
 }: ChannelSectionProps) {
   return (
-    <section className="card flex flex-col p-4" aria-labelledby={`channel-${channel}`}>
-      <div className="mb-2 flex items-center justify-between border-b-2 border-agri/10 pb-2">
-        <h3 id={`channel-${channel}`} className="flex items-center gap-2 text-base font-bold text-ink dark:text-slate-100">
-          <span className="h-4 w-1 rounded bg-agri dark:bg-emerald-500" />
+    <section className="card card-hover flex flex-col p-5" aria-labelledby={`channel-${channel}`}>
+      <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-agri-900/10 pb-3 dark:border-night-line">
+        <h3
+          id={`channel-${channel}`}
+          className="flex items-center gap-2.5 text-[16.5px] font-bold text-ink dark:text-slate-100"
+        >
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-agri-50 text-agri ring-1 ring-inset ring-agri-700/10 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800/60">
+            <WheatIcon className="h-4 w-4" />
+          </span>
           {CHANNEL_LABELS[channel]}
-          <span className="text-xs font-normal text-muted dark:text-slate-400">{items.length} 条</span>
+          <span className="chip bg-harvest-light text-[11px] font-medium text-harvest-dark dark:bg-harvest/15 dark:text-[#F0C28E]">
+            {items.length} 条
+          </span>
         </h3>
         <button
           type="button"
           onClick={() => onMore(channel)}
-          className="inline-flex items-center gap-0.5 text-xs font-medium text-agri transition-colors hover:text-agri-dark dark:text-emerald-300"
+          className="group inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-agri transition-colors hover:text-harvest-dark dark:text-emerald-300 dark:hover:text-harvest"
         >
           更多
-          <ChevronRightIcon className="h-3.5 w-3.5" />
+          <ChevronRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </button>
       </div>
       {items.length > 0 ? (

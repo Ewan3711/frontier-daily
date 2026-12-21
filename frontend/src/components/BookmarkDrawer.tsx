@@ -8,6 +8,7 @@ import {
   DownloadIcon,
   TrashIcon,
   UploadIcon,
+  WheatIcon,
 } from './Icons'
 import NewsCard from './NewsCard'
 
@@ -77,32 +78,41 @@ export default function BookmarkDrawer({
   return (
     <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label="收藏夹">
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/45 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
-      <aside className="relative ml-auto flex h-full w-full max-w-xl flex-col bg-white shadow-2xl dark:bg-slate-900">
+      <aside className="relative ml-auto flex h-full w-full max-w-xl flex-col bg-[#FBFAF6] shadow-2xl dark:bg-night-card">
         {/* 抽屉头部 */}
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4 dark:border-slate-800">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-ink dark:text-slate-100">
-            <BookmarkIcon className="h-5 w-5 text-agri dark:text-emerald-300" />
+        <div className="relative flex items-center justify-between gap-3 overflow-hidden bg-gradient-to-r from-agri-900 to-agri-700 px-5 py-4 text-white dark:from-[#052417] dark:to-[#0A3A24]">
+          <WheatIcon
+            className="pointer-events-none absolute -right-4 -top-8 h-32 w-32 rotate-12 text-white/[0.08]"
+            strokeWidth={1}
+          />
+          <h2 className="relative flex items-center gap-2 font-display text-lg font-bold text-white">
+            <BookmarkIcon className="h-5 w-5 text-harvest-light" />
             我的收藏夹
-            <span className="chip bg-agri-light text-agri-dark dark:bg-slate-800 dark:text-emerald-300">
+            <span className="chip bg-white/10 text-white ring-1 ring-inset ring-white/20">
               {bookmarks.length} 条
             </span>
           </h2>
-          <button type="button" onClick={onClose} aria-label="关闭收藏夹" className="icon-btn">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="关闭收藏夹"
+            className="icon-btn relative text-white/80 hover:bg-white/10 hover:text-white"
+          >
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>
 
         {/* 工具栏 */}
-        <div className="flex flex-wrap gap-2 border-b border-gray-200 bg-page px-5 py-3 dark:border-slate-800 dark:bg-slate-950">
+        <div className="flex flex-wrap gap-2 border-b border-agri-900/10 bg-white/70 px-5 py-3 dark:border-night-line dark:bg-night-soft/60">
           <button
             type="button"
             onClick={onExport}
             disabled={bookmarks.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-agri hover:text-agri disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-agri-900/10 bg-white px-3 py-1.5 text-sm font-medium text-ink transition-all hover:border-agri hover:text-agri active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-night-card dark:text-slate-100"
           >
             <DownloadIcon className="h-4 w-4" />
             导出 JSON
@@ -110,7 +120,7 @@ export default function BookmarkDrawer({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-agri hover:text-agri dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-agri-900/10 bg-white px-3 py-1.5 text-sm font-medium text-ink transition-all hover:border-agri hover:text-agri active:scale-95 dark:border-white/10 dark:bg-night-card dark:text-slate-100"
           >
             <UploadIcon className="h-4 w-4" />
             导入 JSON
@@ -127,7 +137,7 @@ export default function BookmarkDrawer({
             type="button"
             onClick={handleClear}
             disabled={bookmarks.length === 0}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-white px-3 py-1.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-rose-900 dark:bg-slate-800 dark:text-rose-400"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-rose-900 dark:bg-night-card dark:text-rose-400"
           >
             <TrashIcon className="h-4 w-4" />
             清空
@@ -136,10 +146,10 @@ export default function BookmarkDrawer({
 
         {message && (
           <div
-            className={`mx-5 mt-3 rounded-md px-3 py-2 text-xs ${
+            className={`mx-5 mt-3 rounded-xl px-3 py-2 text-xs ${
               message.error
                 ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
-                : 'bg-agri-light text-agri-dark dark:bg-emerald-950/50 dark:text-emerald-300'
+                : 'bg-agri-50 text-agri-800 ring-1 ring-inset ring-agri-700/10 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800/60'
             }`}
           >
             {message.text}
@@ -149,9 +159,11 @@ export default function BookmarkDrawer({
         {/* 收藏列表 */}
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {bookmarks.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-muted dark:text-slate-400">
-              <BookmarkIcon className="h-10 w-10 text-gray-300 dark:text-slate-700" />
-              <p className="text-sm">还没有收藏任何资讯</p>
+            <div className="flex h-full flex-col items-center justify-center gap-2.5 text-center text-muted dark:text-slate-400">
+              <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-agri-50 text-agri/40 ring-1 ring-inset ring-agri-700/10 dark:bg-white/5 dark:text-emerald-300/40 dark:ring-white/10">
+                <BookmarkIcon className="h-8 w-8" />
+              </span>
+              <p className="mt-1 text-sm font-medium text-ink dark:text-slate-200">还没有收藏任何资讯</p>
               <p className="text-xs">在资讯卡片上点击“收藏”即可保存完整快照</p>
             </div>
           ) : (

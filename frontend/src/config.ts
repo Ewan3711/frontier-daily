@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
     '汇聚人工智能、具身智能、计算机视觉、智慧农业、农业科技与开源社区的高价值资讯，为科研工作者与学生提供高信息密度的每日速览。',
   rssPath: './data/rss.xml',
   indexPath: './data/index.json',
-  githubUrl: 'https://github.com/your-org/frontier-tech-daily',
+  githubUrl: 'https://github.com/Ewan3711/frontier-daily',
   githubLabel: 'GitHub 仓库',
 } as const
 

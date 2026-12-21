@@ -5,32 +5,56 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-page font-sans text-ink antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-page font-sans text-ink antialiased dark:bg-night dark:text-slate-100;
+    background-image: radial-gradient(1100px 460px at 50% -260px, rgba(11, 94, 59, 0.09), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  .dark body {
+    background-image: radial-gradient(1100px 460px at 50% -260px, rgba(217, 130, 43, 0.07), transparent 70%);
   }
 
   ::selection {
-    @apply bg-agri-light text-agri-dark;
+    @apply bg-harvest-light text-harvest-dark;
+  }
+
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-harvest/70 ring-offset-2 ring-offset-page dark:ring-offset-night;
   }
 }
 
 @layer components {
   .card {
-    @apply rounded-lg border border-gray-200 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900;
+    @apply rounded-2xl border border-agri-900/10 bg-white shadow-card transition-[box-shadow,transform,border-color] duration-300 dark:border-night-line dark:bg-night-card;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:border-agri-700/20 hover:shadow-lift dark:hover:border-emerald-700/40;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .section-kicker {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-harvest-dark dark:text-harvest;
   }
 
   .section-title {
-    @apply flex items-center gap-2 border-l-4 border-agri pl-3 text-lg font-bold text-ink dark:text-slate-100;
+    @apply mt-1 font-display text-[26px] font-bold leading-tight tracking-tight text-ink dark:text-slate-50;
   }
 
   .icon-btn {
-    @apply inline-flex items-center justify-center rounded-md p-2 text-muted transition-colors hover:bg-agri-light hover:text-agri dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-emerald-300;
+    @apply inline-flex items-center justify-center rounded-xl p-2 text-muted transition-all duration-200 hover:bg-agri-50 hover:text-agri active:scale-95 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-emerald-200;
   }
 }
 

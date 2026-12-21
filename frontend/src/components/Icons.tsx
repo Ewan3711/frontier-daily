@@ -131,3 +131,15 @@ export const CheckIcon = (props: SVGProps<SVGSVGElement>) => (
     <path d="m5 12 5 5L20 7" />
   </Svg>
 )
+
+export const WheatIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Svg {...props}>
+    <path d="M12 22V7" />
+    <path d="M12 7c0-2.3 1.6-3.9 3.8-4.1-.1 2.3-1.6 3.8-3.8 4.1Z" />
+    <path d="M12 7c0-2.3-1.6-3.9-3.8-4.1.1 2.3 1.6 3.8 3.8 4.1Z" />
+    <path d="M12 11.5c0-2.2 1.7-3.7 3.9-3.8-.1 2.2-1.7 3.6-3.9 3.8Z" />
+    <path d="M12 11.5c0-2.2-1.7-3.7-3.9-3.8.1 2.2 1.7 3.6 3.9 3.8Z" />
+    <path d="M12 16c0-2.1 1.7-3.5 3.9-3.6-.1 2.1-1.7 3.4-3.9 3.6Z" />
+    <path d="M12 16c0-2.1-1.7-3.5-3.9-3.6.1 2.1 1.7 3.4 3.9 3.6Z" />
+  </Svg>
+)
