@@ -1,0 +1,48 @@
+2026-12-21 09:37:54 [INFO] pipeline: 开始运行 Task-02 管道，日报日期=2026-12-21，dry_run=True
+2026-12-21 09:38:06 [WARNING] pipeline.sources: [huggingface] 采集失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 09:38:09 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.AI%20OR%20cat%3Acs.CL%20OR%20cat%3Acs.LG&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 09:38:11 [WARNING] pipeline.sources: [arxiv/ai] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 09:38:12 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%20AND%20%28all%3Aembodied%20OR%20all%3AVLA%20OR%20all%3Arobot%20OR%20all%3ALiDAR%20OR%20all%3ASLAM%20OR%20all%3Aautonomous%29&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 09:38:22 [WARNING] pipeline.sources: [arxiv/embodied] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 09:38:23 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.CV%20AND%20%28all%3Adetection%20OR%20all%3A3D%20OR%20all%3AYOLO%20OR%20all%3AVLM%20OR%20all%3Atransparent%20OR%20all%3Areflective%20OR%20all%3A%22point%20cloud%22%29&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 09:38:24 [WARNING] pipeline.sources: [arxiv/cv] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 09:38:25 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=all%3A%22smart%20agriculture%22%20OR%20all%3A%22precision%20agriculture%22%20OR%20all%3A%22agricultural%20robot%22%20OR%20all%3A%22greenhouse%22&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 09:38:25 [WARNING] pipeline.sources: [arxiv/agriculture] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 09:38:25 [INFO] pipeline.sources: [arxiv] 采集成功，原始 40 条
+2026-12-21 09:38:26 [INFO] httpx: HTTP Request: GET https://openai.com/news/rss.xml "HTTP/1.1 200 OK"
+2026-12-21 09:38:27 [INFO] pipeline.sources: [RSS/OpenAI News] 成功，1481 条
+2026-12-21 09:38:48 [INFO] httpx: HTTP Request: GET https://www.anthropic.com/news/rss.xml "HTTP/1.1 404 Not Found"
+2026-12-21 09:38:48 [WARNING] pipeline.sources: [RSS/Anthropic News] 失败，已跳过：HTTPStatusError: Client error '404 Not Found' for url 'https://www.anthropic.com/news/rss.xml'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-12-21 09:40:29 [INFO] httpx: HTTP Request: GET https://blog.google/technology/ai/rss/ "HTTP/1.1 301 Moved Permanently"
+2026-12-21 09:40:30 [INFO] httpx: HTTP Request: GET https://blog.google/innovation-and-ai/technology/ai/rss/ "HTTP/1.1 200 OK"
+2026-12-21 09:40:30 [INFO] pipeline.sources: [RSS/Google AI Blog] 成功，20 条
+2026-12-21 09:40:50 [WARNING] pipeline.sources: [RSS/Hacker News] 失败，已跳过：ConnectTimeout: timed out
+2026-12-21 09:41:31 [INFO] httpx: HTTP Request: GET https://agfundernews.com/feed "HTTP/1.1 403 Forbidden"
+2026-12-21 09:41:31 [WARNING] pipeline.sources: [RSS/AgFunderNews] 失败，已跳过：HTTPStatusError: Client error '403 Forbidden' for url 'https://agfundernews.com/feed'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2026-12-21 09:41:31 [INFO] pipeline.sources: [rss] 采集成功，原始 16 条
+2026-12-21 09:41:42 [WARNING] pipeline.sources: [GitHub/ai] 查询失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 09:41:53 [WARNING] pipeline.sources: [GitHub/llm] 查询失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 09:41:53 [WARNING] pipeline.sources: [GitHub] 连续失败 2 次，提前终止剩余 topic 查询
+2026-12-21 09:41:53 [INFO] pipeline.sources: [github] 采集成功，原始 0 条
+2026-12-21 09:41:53 [INFO] pipeline: ========== DRY RUN 统计 ==========
+2026-12-21 09:41:53 [INFO] pipeline: 信源 huggingface  状态=failed 原始条数=0
+2026-12-21 09:41:53 [INFO] pipeline: 信源 arxiv        状态=ok     原始条数=40
+2026-12-21 09:41:53 [INFO] pipeline: 信源 rss          状态=ok     原始条数=16
+2026-12-21 09:41:53 [INFO] pipeline: 信源 github       状态=ok     原始条数=0
+2026-12-21 09:41:53 [INFO] pipeline: 原始合计：56 条
+2026-12-21 09:41:53 [INFO] pipeline: 去重后：55 条（移除 1 条）
+2026-12-21 09:41:53 [INFO] pipeline: 候选池：40 条，规则分范围 55–95
+2026-12-21 09:41:53 [INFO] pipeline:   ai           11 条
+2026-12-21 09:41:53 [INFO] pipeline:   cv           9 条
+2026-12-21 09:41:53 [INFO] pipeline:   embodied     10 条
+2026-12-21 09:41:53 [INFO] pipeline:   smart_agri   10 条
+2026-12-21 09:41:53 [INFO] pipeline: Dry-run 不调用 DeepSeek API，不覆盖任何数据文件。
+2026-12-21 09:41:53 [INFO] pipeline: 候选样例（前 5 条）：
+2026-12-21 09:41:53 [INFO] pipeline:   [ 95] arXiv cs.RO | DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous D
+2026-12-21 09:41:53 [INFO] pipeline:   [ 95] arXiv cs.RO | DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post
+2026-12-21 09:41:53 [INFO] pipeline:   [ 85] arXiv cs.CV | MisLocus: A single-cell imaging benchmark for protein mislocalization
+2026-12-21 09:41:53 [INFO] pipeline:   [ 85] arXiv cs.CV | WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence
+2026-12-21 09:41:53 [INFO] pipeline:   [ 85] arXiv cs.CV | DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language
+2026-12-21 09:41:53 [INFO] pipeline: 总耗时 239.89s

@@ -1,0 +1,136 @@
+2026-12-21 10:58:09 [INFO] pipeline: 开始运行 Task-02 管道，日报日期=2026-12-21，dry_run=False
+2026-12-21 10:58:20 [WARNING] pipeline.sources: [huggingface] 采集失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 10:58:33 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.AI%20OR%20cat%3Acs.CL%20OR%20cat%3Acs.LG&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 10:58:33 [INFO] pipeline.sources: [arxiv/ai] 成功，10 条
+2026-12-21 10:58:34 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%20AND%20%28all%3Aembodied%20OR%20all%3AVLA%20OR%20all%3Arobot%20OR%20all%3ALiDAR%20OR%20all%3ASLAM%20OR%20all%3Aautonomous%29&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 10:58:34 [INFO] pipeline.sources: [arxiv/embodied] 成功，2 条
+2026-12-21 10:58:34 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.CV%20AND%20%28all%3Adetection%20OR%20all%3A3D%20OR%20all%3AYOLO%20OR%20all%3AVLM%20OR%20all%3Atransparent%20OR%20all%3Areflective%20OR%20all%3A%22point%20cloud%22%29&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 10:58:34 [INFO] pipeline.sources: [arxiv/cv] 成功，10 条
+2026-12-21 10:58:34 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=%28%28all%3A%22smart%20agriculture%22%20OR%20all%3A%22precision%20agriculture%22%20OR%20all%3A%22agricultural%20robot%22%20OR%20%28all%3A%22greenhouse%22%20AND%20%28all%3Acrop%20OR%20all%3Atomato%20OR%20all%3Aplant%20OR%20all%3Airrigation%20OR%20all%3Afarm%20OR%20all%3Arobot%20OR%20all%3Ahydroponic%29%29%29%29%20ANDNOT%20%28cat%3Aastro-ph.%2A%20OR%20cat%3Aphysics.ao-ph%20OR%20cat%3Aecon.%2A%20OR%20cat%3Aq-fin.%2A%29&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 10:58:34 [WARNING] pipeline.sources: [arxiv/agriculture] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 10:58:34 [INFO] pipeline.sources: [arxiv/agriculture] 成功，10 条
+2026-12-21 10:58:34 [INFO] pipeline.sources: [arxiv] 采集成功，原始 32 条
+2026-12-21 10:58:35 [INFO] httpx: HTTP Request: GET https://openai.com/news/rss.xml "HTTP/1.1 200 OK"
+2026-12-21 10:58:36 [INFO] pipeline.sources: [RSS/OpenAI News] 原始 1481 条，过滤后保留 8 条
+2026-12-21 11:00:07 [WARNING] pipeline.sources: [RSS/Google AI Blog] 失败，已跳过：ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+2026-12-21 11:00:18 [INFO] httpx: HTTP Request: GET https://hnrss.org/frontpage "HTTP/1.1 200 OK"
+2026-12-21 11:00:18 [INFO] pipeline.sources: [RSS/Hacker News] 原始 20 条，过滤后保留 4 条
+2026-12-21 11:01:00 [INFO] httpx: HTTP Request: GET https://www.farmprogress.com/rss.xml "HTTP/1.1 200 OK"
+2026-12-21 11:01:01 [INFO] pipeline.sources: [RSS/Farm Progress] 原始 50 条，过滤后保留 0 条
+2026-12-21 11:01:01 [INFO] pipeline.sources: [rss] 采集成功，原始 12 条
+2026-12-21 11:01:12 [WARNING] pipeline.sources: [GitHub/ai] 查询失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 11:01:23 [WARNING] pipeline.sources: [GitHub/llm] 查询失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 11:01:23 [WARNING] pipeline.sources: [GitHub] 连续失败 2 次，提前终止剩余 topic 查询
+2026-12-21 11:01:23 [INFO] pipeline.sources: [github] 采集成功，原始 0 条
+2026-12-21 11:01:29 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:29 [INFO] pipeline.summarize: [加工] Masked Video-Action Prediction → cv（规则 85 / LLM 88 / 最终 86）
+2026-12-21 11:01:33 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:33 [INFO] pipeline.summarize: [加工] Beyond Scene Geometry: Benchmarking and Enhancing Embodied M → embodied（规则 85 / LLM 86 / 最终 85）
+2026-12-21 11:01:36 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:36 [INFO] pipeline.summarize: [加工] CoWM-Forecast: A Collaborative Occupancy World Model for Dyn → cv（规则 85 / LLM 82 / 最终 84）
+2026-12-21 11:01:40 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:40 [INFO] pipeline.summarize: [加工] RipScape: A Multi-scene Rip Current Dataset with Diverse Env → cv（规则 85 / LLM 82 / 最终 84）
+2026-12-21 11:01:45 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:45 [INFO] pipeline.summarize: [加工] Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynami → cv（规则 85 / LLM 85 / 最终 85）
+2026-12-21 11:01:49 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:49 [INFO] pipeline.summarize: [加工] StreamRefine: Learning When to Stop by Occasionally Continui → cv（规则 85 / LLM 86 / 最终 85）
+2026-12-21 11:01:53 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:53 [INFO] pipeline.summarize: [加工] FutureBench: Temporal Generalization and Encoding Sensitivit → cv（规则 85 / LLM 78 / 最终 83）
+2026-12-21 11:01:56 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:56 [INFO] pipeline.summarize: [加工] R3DBridge: Structured-Latent Bridge for 3D Restoration → cv（规则 85 / LLM 88 / 最终 86）
+2026-12-21 11:01:58 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:01:58 [INFO] pipeline.summarize: [加工] From Words to Rows: Prompt-Conditioned Real-Time Semantic Ma → smart_agri（规则 75 / LLM 78 / 最终 76）
+2026-12-21 11:02:03 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:03 [INFO] pipeline.summarize: [加工] From mechanistic simulation to agentic operational intellige → ai（规则 75 / LLM 84 / 最终 78）
+2026-12-21 11:02:05 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:05 [INFO] pipeline.summarize: [加工] Data-Augmented State-Space Modelling for Fertiliser-Aware De → smart_agri（规则 75 / LLM 78 / 最终 76）
+2026-12-21 11:02:10 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:10 [INFO] pipeline.summarize: [加工] Dynamic Modeling of Lettuce Growth Responses to Time-Varying → smart_agri（规则 75 / LLM 78 / 最终 76）
+2026-12-21 11:02:15 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:15 [INFO] pipeline.summarize: [加工] Proximal Soil Mapping in Precision Agriculture: Problem Form → smart_agri（规则 75 / LLM 78 / 最终 76）
+2026-12-21 11:02:19 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:19 [INFO] pipeline.summarize: [加工] AgriTATSR: Agricultural Task-Aware Thermal Super-Resolution  → smart_agri（规则 75 / LLM 84 / 最终 78）
+2026-12-21 11:02:24 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:24 [INFO] pipeline.summarize: [加工] Geometry-Aware 3D Scene Graphs for Occlusion Reasoning in Ag → smart_agri（规则 75 / LLM 88 / 最终 79）
+2026-12-21 11:02:24 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:02:24 [INFO] openai._base_client: Retrying request to /chat/completions in 0.927851 seconds
+2026-12-21 11:02:25 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:02:25 [INFO] openai._base_client: Retrying request to /chat/completions in 1.826797 seconds
+2026-12-21 11:02:27 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:02:27 [WARNING] pipeline.summarize: DeepSeek 调用失败（第 1/3 次）：RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the request limit: maximum 15 requests in 1 minutes (request id: 202612210302278744811358268d9d69ZU9tvaQ)', 'type': 'new_api_error'}}
+2026-12-21 11:02:32 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:32 [INFO] pipeline.summarize: [加工] AerialYield-T2M: A Dual-Modality Greenhouse Tomato Dataset w → smart_agri（规则 75 / LLM 88 / 最终 79）
+2026-12-21 11:02:32 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:02:32 [INFO] openai._base_client: Retrying request to /chat/completions in 0.899681 seconds
+2026-12-21 11:02:33 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:02:33 [INFO] openai._base_client: Retrying request to /chat/completions in 1.754631 seconds
+2026-12-21 11:02:39 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:39 [INFO] pipeline.summarize: [加工] Mixed-Dimensional Graph Coordination for Resource-Constraine → smart_agri（规则 75 / LLM 82 / 最终 77）
+2026-12-21 11:02:43 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:43 [INFO] pipeline.summarize: [加工] Passive, Frequency-Coded Wireless Moisture Sensors Enabled b → smart_agri（规则 75 / LLM 86 / 最终 78）
+2026-12-21 11:02:49 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:49 [INFO] pipeline.summarize: [加工] Failure Has a Footprint: Rethinking Sidewalk Robot Failure i → embodied（规则 70 / LLM 84 / 最终 74）
+2026-12-21 11:02:53 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:53 [INFO] pipeline.summarize: [加工] InterHarness: Agentic Synthesis of Diverse Dexterous Humanoi → embodied（规则 70 / LLM 88 / 最终 75）
+2026-12-21 11:02:57 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:57 [INFO] pipeline.summarize: [加工] ARDrive: Adaptive Retrieval-Augmented Generation for Autonom → cv（规则 65 / LLM 84 / 最终 71）
+2026-12-21 11:02:59 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:02:59 [INFO] pipeline.summarize: [加工] EY study: 58% employees say checking the output of AI agents → ai（规则 57 / LLM 62 / 最终 58）
+2026-12-21 11:03:02 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:02 [INFO] pipeline.summarize: [加工] OpenAI halts AI experiment after agents begin pursuing own g → ai（规则 57 / LLM 68 / 最终 60）
+2026-12-21 11:03:05 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:05 [INFO] pipeline.summarize: [加工] How Deutsche Telekom turns conversation into connection → ai（规则 57 / LLM 58 / 最终 57）
+2026-12-21 11:03:08 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:08 [INFO] pipeline.summarize: [加工] Anthropic's Endgame: AI Guardrails Enforced by Law, Verified → ai（规则 57 / LLM 55 / 最终 56）
+2026-12-21 11:03:10 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:10 [INFO] pipeline.summarize: [加工] PerfectTed is making AI everyone’s advantage → ai（规则 57 / LLM 35 / 最终 50）
+2026-12-21 11:03:13 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:13 [INFO] pipeline.summarize: [加工] Anthropic to block Claude from being used to pretrain new AI → ai（规则 57 / LLM 76 / 最终 63）
+2026-12-21 11:03:13 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:13 [INFO] openai._base_client: Retrying request to /chat/completions in 0.923277 seconds
+2026-12-21 11:03:14 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:14 [INFO] openai._base_client: Retrying request to /chat/completions in 1.892853 seconds
+2026-12-21 11:03:18 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:18 [INFO] pipeline.summarize: [加工] From better models to faster inference with Etched → ai（规则 57 / LLM 74 / 最终 62）
+2026-12-21 11:03:18 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:18 [INFO] openai._base_client: Retrying request to /chat/completions in 0.771566 seconds
+2026-12-21 11:03:19 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:19 [INFO] openai._base_client: Retrying request to /chat/completions in 1.562603 seconds
+2026-12-21 11:03:25 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:25 [INFO] pipeline.summarize: [加工] Staying in the loop: Measuring human oversight of agent-medi → ai（规则 57 / LLM 82 / 最终 64）
+2026-12-21 11:03:28 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:28 [INFO] pipeline.summarize: [加工] How we built Intelligent UI in ChatGPT → ai（规则 57 / LLM 62 / 最终 58）
+2026-12-21 11:03:28 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:28 [INFO] openai._base_client: Retrying request to /chat/completions in 0.801048 seconds
+2026-12-21 11:03:29 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:29 [INFO] openai._base_client: Retrying request to /chat/completions in 1.971894 seconds
+2026-12-21 11:03:31 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:31 [WARNING] pipeline.summarize: DeepSeek 调用失败（第 1/3 次）：RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the request limit: maximum 15 requests in 1 minutes (request id: 202612210303320825969478268d9d6P8uiIhl3)', 'type': 'new_api_error'}}
+2026-12-21 11:03:36 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:36 [INFO] pipeline.summarize: [加工] Introducing GPT-Live-1.2 with full-duplex video → ai（规则 57 / LLM 78 / 最终 63）
+2026-12-21 11:03:36 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:36 [INFO] openai._base_client: Retrying request to /chat/completions in 0.931992 seconds
+2026-12-21 11:03:37 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:37 [INFO] openai._base_client: Retrying request to /chat/completions in 1.819403 seconds
+2026-12-21 11:03:38 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:38 [WARNING] pipeline.summarize: DeepSeek 调用失败（第 1/3 次）：RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the request limit: maximum 15 requests in 1 minutes (request id: 202612210303393936386348268d9d6NutOTO4Q)', 'type': 'new_api_error'}}
+2026-12-21 11:03:45 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:45 [INFO] pipeline.summarize: [加工] Qodo reviews code 1.5x as fast with 50% fewer tokens → ai（规则 57 / LLM 65 / 最终 59）
+2026-12-21 11:03:48 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:48 [INFO] pipeline.summarize: [加工] How a small wealth firm puts ChatGPT, Codex, and dots to wor → ai（规则 57 / LLM 38 / 最终 51）
+2026-12-21 11:03:48 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:48 [INFO] openai._base_client: Retrying request to /chat/completions in 0.940219 seconds
+2026-12-21 11:03:48 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-21 11:03:48 [INFO] openai._base_client: Retrying request to /chat/completions in 1.930425 seconds
+2026-12-21 11:03:56 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:56 [INFO] pipeline.summarize: [加工] Restricted Eigenvalues and Max-Norm Bounds for Normal-Score  → ai（规则 55 / LLM 78 / 最终 62）
+2026-12-21 11:03:59 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:03:59 [INFO] pipeline.summarize: [加工] FIRE: Failure-Informed REcovery Post-Training for Real-Time  → ai（规则 55 / LLM 82 / 最终 63）
+2026-12-21 11:04:05 [INFO] httpx: HTTP Request: POST http://aihubapi.sdau.edu.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-21 11:04:05 [INFO] pipeline: DeepSeek 加工完成：调用 39 次，估算 token 31736，失败 0，降级 0 条
+2026-12-21 11:04:05 [INFO] pipeline: 已写入 2026-12-21.json（35 条，48.7 KB）
+2026-12-21 11:04:05 [INFO] pipeline: 已更新 index.json：latest=2026-12-21，保留 2 天
+2026-12-21 11:04:05 [INFO] pipeline: 已生成 rss.xml：30 条（覆盖 2 天）
+2026-12-21 11:04:05 [INFO] pipeline: 已同步 4 个文件到 frontend/public/data/
+2026-12-21 11:04:05 [INFO] pipeline: 最终频道分布：{'ai': 15, 'cv': 8, 'embodied': 3, 'smart_agri': 9}
+2026-12-21 11:04:05 [INFO] pipeline: 总耗时 356.86s

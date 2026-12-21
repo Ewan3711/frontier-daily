@@ -1,0 +1,241 @@
+# Task-02 管道集中配置
+# 时区铁律：所有日期/时间戳计算必须使用此时区，禁止依赖系统默认时区。
+timezone: Asia/Shanghai
+
+paths:
+  public_data: ../public-data
+  frontend_data: ../frontend/public/data
+
+limits:
+  max_fetch_per_source: 40        # 单个信源最多保留原始条目
+  candidate_pool_size: 40         # 进入 DeepSeek 加工的候选总数（35–45）
+  per_channel_cap: 14             # 单频道最终最多保留条数
+  archive_retention_days: 90      # index.json 中保留最近 N 天
+  rss_max_items: 30
+  rss_max_days: 2
+
+channels:
+  - ai
+  - embodied
+  - cv
+  - smart_agri
+  - agri_tech
+  - opensource
+
+# 初筛排除词：命中任一即丢弃（不区分大小写，短语按词边界匹配）
+exclude_keywords:
+  - easter egg
+  - post-election
+  - election
+  - habitability
+  - m stars
+  - electricity market
+  - carbon preferences
+  - windows nt
+  - santa
+  - nostalgia
+  - political campaign
+  - marketing
+
+# 明显非目标域主题（天体物理/金融/选举/怀旧驱动等），命中即过滤
+off_topic_patterns:
+  - '\bastro-ph\b'
+  - '\bhabitability\b'
+  - '\bm stars\b'
+  - '\bexoplanet\b'
+  - '\bgalaxy\b'
+  - '\belectricity market\b'
+  - '\bcarbon preferences\b'
+  - '\bpost-election\b'
+  - '\belection\b'
+  - '\bwindows nt\b'
+  - '\beaster egg\b'
+  - '\bpolitical campaign\b'
+
+# 通用新闻流（OpenAI News / Hacker News / Google AI Blog）必须命中至少一个技术/研究关键词
+general_feed_tech_keywords:
+  - ai
+  - artificial intelligence
+  - llm
+  - machine learning
+  - deep learning
+  - neural
+  - model
+  - gpt
+  - chatgpt
+  - codex
+  - agent
+  - api
+  - token
+  - inference
+  - training
+  - benchmark
+  - dataset
+  - research
+  - alignment
+  - diffusion
+  - algorithm
+  - robot
+  - robotics
+  - computer vision
+  - lidar
+  - open source
+  - github
+  - hugging face
+  - developer
+  - code
+
+# 信源开关：设 enabled: false 即可单独关闭，不影响其他信源。
+sources:
+  huggingface:
+    enabled: true
+    url: https://huggingface.co/api/daily_papers
+    timeout: 20
+
+  arxiv:
+    enabled: true
+    api_url: https://export.arxiv.org/api/query
+    timeout: 60
+    lookback_days: 3
+    max_results_per_query: 40
+    queries:
+      - id: ai
+        channel: ai
+        search_query: "cat:cs.AI OR cat:cs.CL OR cat:cs.LG"
+      - id: embodied
+        channel: embodied
+        search_query: 'cat:cs.RO AND (all:embodied OR all:VLA OR all:robot OR all:LiDAR OR all:SLAM OR all:autonomous)'
+      - id: cv
+        channel: cv
+        search_query: 'cat:cs.CV AND (all:detection OR all:3D OR all:YOLO OR all:VLM OR all:transparent OR all:reflective OR all:"point cloud")'
+      - id: agriculture
+        channel: smart_agri
+        # greenhouse 必须与农业上下文同现，并排除天体物理/大气物理/经济金融学科
+        search_query: '((all:"smart agriculture" OR all:"precision agriculture" OR all:"agricultural robot" OR (all:"greenhouse" AND (all:crop OR all:tomato OR all:plant OR all:irrigation OR all:farm OR all:robot OR all:hydroponic)))) ANDNOT (cat:astro-ph.* OR cat:physics.ao-ph OR cat:econ.* OR cat:q-fin.*)'
+
+  rss:
+    enabled: true
+    timeout: 20
+    feeds:
+      - name: OpenAI News
+        url: https://openai.com/news/rss.xml
+        enabled: true
+        channel: ai
+        require_tech_keyword: true
+      # 实测 https://www.anthropic.com/news/rss.xml 返回 404，已禁用
+      - name: Anthropic News
+        url: https://www.anthropic.com/news/rss.xml
+        enabled: false
+        channel: ai
+      - name: Google AI Blog
+        url: https://blog.google/technology/ai/rss/
+        enabled: true
+        channel: ai
+        require_tech_keyword: true
+      - name: Hacker News
+        url: https://hnrss.org/frontpage
+        enabled: true
+        channel: ai
+        require_tech_keyword: true
+        keyword_filter:
+          - ai
+          - llm
+          - machine learning
+          - robotics
+          - open source
+          - computer vision
+          - agent
+        # 按内容关键词二次归类，避免所有热帖都堆在 ai 频道
+        channel_rules:
+          - channel: embodied
+            keywords: [robot, robotics, lidar, slam, autonomous, vla, humanoid]
+          - channel: cv
+            keywords: [computer vision, yolo, detection, diffusion, image, 3d]
+          - channel: smart_agri
+            keywords: [agriculture, farming, crop, greenhouse, soil]
+          - channel: opensource
+            keywords: [open source, github, hugging face, repository, released]
+      # 补齐浏览器请求头后 Python httpx 实测仍为 403，已禁用
+      - name: AgFunderNews
+        url: https://agfundernews.com/feed
+        enabled: false
+        channel: agri_tech
+      # 替代农业科技源，实测 HTTP 200；只保留技术/研究相关条目
+      - name: Farm Progress
+        url: https://www.farmprogress.com/rss.xml
+        enabled: true
+        channel: agri_tech
+        keyword_filter:
+          - technology
+          - precision agriculture
+          - agricultural robot
+          - drone
+          - sensor
+          - irrigation
+          - hydroponic
+          - automation
+          - satellite
+          - data
+          - yield
+          - digital farming
+
+  github:
+    enabled: true
+    api_url: https://api.github.com/search/repositories
+    timeout: 10
+    lookback_days: 7
+    max_results: 30
+    topics:
+      - ai
+      - llm
+      - agent
+      - robotics
+      - lidar
+      - computer-vision
+      - agriculture
+
+# 两阶段漏斗的规则初筛权重
+weights:
+  base:
+    ai: 1.0
+    cv: 1.2
+    embodied: 1.3
+    smart_agri: 1.4
+    agri_tech: 1.4
+    opensource: 1.2
+  keyword_bonus:
+    cv:
+      detection: 0.4
+      "3d": 0.4
+      yolo: 0.4
+      vlm: 0.4
+      transparent: 0.4
+      reflective: 0.4
+    embodied:
+      lidar: 0.5
+      "4d": 0.5
+      autonomous: 0.5
+      slam: 0.5
+      "point cloud": 0.5
+    opensource:
+      lidar: 0.4
+      robotics: 0.4
+      yolo: 0.4
+      agriculture: 0.4
+  recency_bonus_per_day: 0.05   # 越新越高，按距今天数线性衰减
+  source_bonus:
+    arxiv: 0.1
+    huggingface: 0.08
+    github: 0.05
+  # 最终 score = 0.7 * 规则分 + 0.3 * LLM 分（LLM 分缺失时全用规则分）
+  llm_mix: 0.3
+
+deepseek:
+  # 校内统一大模型网关（OpenAI 兼容）；官方 https://api.deepseek.com 对当前密钥返回 401
+  base_url: http://aihubapi.sdau.edu.cn/v1
+  # 网关 /v1/models 返回的可用模型
+  model: deepseek-v4.1-flash-1214
+  timeout: 180
+  max_retries: 2
+  retry_backoff_seconds: 2
+  temperature: 0.2

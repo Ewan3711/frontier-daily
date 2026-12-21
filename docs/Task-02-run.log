@@ -1,0 +1,75 @@
+2026-12-21 09:42:08 [INFO] pipeline: 开始运行 Task-02 管道，日报日期=2026-12-21，dry_run=False
+2026-12-21 09:42:19 [WARNING] pipeline.sources: [huggingface] 采集失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 09:42:29 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.AI%20OR%20cat%3Acs.CL%20OR%20cat%3Acs.LG&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 09:42:31 [WARNING] pipeline.sources: [arxiv/ai] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 09:42:31 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%20AND%20%28all%3Aembodied%20OR%20all%3AVLA%20OR%20all%3Arobot%20OR%20all%3ALiDAR%20OR%20all%3ASLAM%20OR%20all%3Aautonomous%29&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 09:42:32 [WARNING] pipeline.sources: [arxiv/embodied] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 09:42:32 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=cat%3Acs.CV%20AND%20%28all%3Adetection%20OR%20all%3A3D%20OR%20all%3AYOLO%20OR%20all%3AVLM%20OR%20all%3Atransparent%20OR%20all%3Areflective%20OR%20all%3A%22point%20cloud%22%29&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 09:42:32 [WARNING] pipeline.sources: [arxiv/cv] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 09:42:33 [INFO] httpx: HTTP Request: GET https://export.arxiv.org/api/query?search_query=all%3A%22smart%20agriculture%22%20OR%20all%3A%22precision%20agriculture%22%20OR%20all%3A%22agricultural%20robot%22%20OR%20all%3A%22greenhouse%22&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending "HTTP/1.1 200 OK"
+2026-12-21 09:42:34 [WARNING] pipeline.sources: [arxiv/agriculture] 近 3 天无新条目，回退到最新 10 条
+2026-12-21 09:42:34 [INFO] pipeline.sources: [arxiv] 采集成功，原始 40 条
+2026-12-21 09:42:34 [INFO] httpx: HTTP Request: GET https://openai.com/news/rss.xml "HTTP/1.1 200 OK"
+2026-12-21 09:42:35 [INFO] pipeline.sources: [RSS/OpenAI News] 成功，1481 条
+2026-12-21 09:42:56 [INFO] httpx: HTTP Request: GET https://www.anthropic.com/news/rss.xml "HTTP/1.1 404 Not Found"
+2026-12-21 09:42:56 [WARNING] pipeline.sources: [RSS/Anthropic News] 失败，已跳过：HTTPStatusError: Client error '404 Not Found' for url 'https://www.anthropic.com/news/rss.xml'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-12-21 09:44:27 [WARNING] pipeline.sources: [RSS/Google AI Blog] 失败，已跳过：ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+2026-12-21 09:44:29 [INFO] httpx: HTTP Request: GET https://hnrss.org/frontpage "HTTP/1.1 200 OK"
+2026-12-21 09:44:29 [INFO] pipeline.sources: [RSS/Hacker News] 成功，20 条
+2026-12-21 09:45:10 [INFO] httpx: HTTP Request: GET https://agfundernews.com/feed "HTTP/1.1 403 Forbidden"
+2026-12-21 09:45:10 [WARNING] pipeline.sources: [RSS/AgFunderNews] 失败，已跳过：HTTPStatusError: Client error '403 Forbidden' for url 'https://agfundernews.com/feed'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2026-12-21 09:45:10 [INFO] pipeline.sources: [rss] 采集成功，原始 9 条
+2026-12-21 09:45:21 [WARNING] pipeline.sources: [GitHub/ai] 查询失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 09:45:32 [WARNING] pipeline.sources: [GitHub/llm] 查询失败，已跳过：ConnectError: [Errno 11001] getaddrinfo failed
+2026-12-21 09:45:32 [WARNING] pipeline.sources: [GitHub] 连续失败 2 次，提前终止剩余 topic 查询
+2026-12-21 09:45:32 [INFO] pipeline.sources: [github] 采集成功，原始 0 条
+2026-12-21 09:45:33 [WARNING] pipeline: 未检测到 DEEPSEEK_API_KEY，全部条目走降级兜底（保留原始英文摘要）。
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] DangerWorld for Safer Policy: Learning Safety-critical World → embodied（规则 95 / LLM None / 最终 95）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] DexLoop: A Scalable, Generalizable, Asynchronous Learning Sy → embodied（规则 95 / LLM None / 最终 95）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Undocumented credits Easter egg in Windows NT 4.0's AVI driv → cv（规则 87 / LLM None / 最终 87）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] MisLocus: A single-cell imaging benchmark for protein misloc → cv（规则 85 / LLM None / 最终 85）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] WorldAtlas: A Unified Large-Scale Benchmark for World Genera → cv（规则 85 / LLM None / 最终 85）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] DriveMirror: Benchmarking Executable Driving Scene Construct → cv（规则 85 / LLM None / 最终 85）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] CloudWeaver: Generative 3D Cloud Reconstruction from a Singl → cv（规则 85 / LLM None / 最终 85）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] When Should Drones Detect Objects Onboard? The Impact of Lin → cv（规则 85 / LLM None / 最终 85）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] LatentSurflo: Generative Model of Consistent 3D Surface Flow → cv（规则 85 / LLM None / 最终 85）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] AMoMo: The Future as a Query for World Motion Models → cv（规则 85 / LLM None / 最终 85）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactua → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Consumer Carbon Preferences in Electricity Markets: A Carbon → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] From mechanistic simulation to agentic operational intellige → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Context-conditioned reinforcement learning for greenhouse cl → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Infrared atmospheric heating hampers the habitability of M s → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Dynamic Modeling of Lettuce Growth Responses to Time-Varying → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] AerialYield-T2M: A Dual-Modality Greenhouse Tomato Dataset w → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Mixed-Dimensional Graph Coordination for Resource-Constraine → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Global Electricity, Water and Carbon Footprints of Data Cent → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Passive, Frequency-Coded Wireless Moisture Sensors Enabled b → smart_agri（规则 75 / LLM None / 最终 75）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robot → embodied（规则 70 / LLM None / 最终 70）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] WAMology: What Matters in World Action Modeling → embodied（规则 70 / LLM None / 最终 70）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] EgoCraft: A Recipe for Turning Human Experience into Robot S → embodied（规则 70 / LLM None / 最终 70）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] SwiftWAM: Rolling Multi-Horizon Latent World-Action Models f → embodied（规则 70 / LLM None / 最终 70）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] MEO-WM: Multi-view Efficiency-Oriented World Model for Bette → embodied（规则 70 / LLM None / 最终 70）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Flow Policy Optimization with Steerable Editing → embodied（规则 70 / LLM None / 最终 70）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] What Your Policy Cannot See: Robot Data Curation via Observa → embodied（规则 70 / LLM None / 最终 70）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Executable contracts and version selection govern capability → embodied（规则 70 / LLM None / 最终 70）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Training Recipes Leak Through Behavioral Fingerprints in Tex → cv（规则 65 / LLM None / 最终 65）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] CARDIO: An Echocardiography Foundation Model through Decoupl → cv（规则 65 / LLM None / 最终 65）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] From better models to faster inference with Etched → ai（规则 57 / LLM None / 最终 57）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Staying in the loop: Measuring human oversight of agent-medi → ai（规则 57 / LLM None / 最终 57）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Global post-election report → ai（规则 57 / LLM None / 最终 57）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Introducing GPT-Live-1.2 with full-duplex video → ai（规则 57 / LLM None / 最终 57）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] How we built Intelligent UI in ChatGPT → ai（规则 57 / LLM None / 最终 57）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Market beyond your means → ai（规则 57 / LLM None / 最终 57）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Qodo reviews code 1.5x as fast with 50% fewer tokens → ai（规则 57 / LLM None / 最终 57）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] How a small wealth firm puts ChatGPT, Codex, and dots to wor → ai（规则 57 / LLM None / 最终 57）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] Hybrid Analytic Differentiability for Physics Simulation → ai（规则 55 / LLM None / 最终 55）
+2026-12-21 09:45:33 [INFO] pipeline.summarize: [加工] FrontierCutBench: Benchmarking AI Agents for Professional Vi → ai（规则 55 / LLM None / 最终 55）
+2026-12-21 09:45:33 [INFO] pipeline: DeepSeek 加工完成：调用 0 次，估算 token 0，失败 0，降级 41 条
+2026-12-21 09:45:33 [INFO] pipeline: 已写入 2026-12-21.json（40 条，37.7 KB）
+2026-12-21 09:45:33 [INFO] pipeline: 已更新 index.json：latest=2026-12-21，保留 2 天
+2026-12-21 09:45:33 [INFO] pipeline: 已生成 rss.xml：30 条（覆盖 2 天）
+2026-12-21 09:45:33 [INFO] pipeline: 已同步 4 个文件到 frontend/public/data/
+2026-12-21 09:45:33 [INFO] pipeline: 最终频道分布：{'ai': 10, 'cv': 10, 'embodied': 10, 'smart_agri': 10}
+2026-12-21 09:45:33 [INFO] pipeline: 总耗时 205.68s
