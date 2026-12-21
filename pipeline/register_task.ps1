@@ -29,7 +29,8 @@ switch ($Action) {
         $trigger = New-ScheduledTaskTrigger -Daily -At $Time
         $taskAction = New-ScheduledTaskAction -Execute $bat -WorkingDirectory $workDir
         $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
-        Register-ScheduledTask -TaskName $TaskName -Trigger $trigger -Action $taskAction -Principal $principal -Description '前沿日报：每日抓取、加工并推送到 GitHub' -Force | Out-Null
+        $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
+        Register-ScheduledTask -TaskName $TaskName -Trigger $trigger -Action $taskAction -Principal $principal -Settings $settings -Description '前沿日报：每日抓取、加工并推送到 GitHub' -Force | Out-Null
         Write-Host "已注册任务 $TaskName，每天本机时间 $Time 运行 $bat"
         Write-Host "查看：schtasks /query /tn $TaskName /v /fo LIST"
     }

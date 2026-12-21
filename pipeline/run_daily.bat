@@ -1,5 +1,8 @@
 @echo off
+chcp 65001 >nul
 setlocal EnableDelayedExpansion
+set "PYTHONUTF8=1"
+set "PYTHONIOENCODING=utf-8"
 
 REM Task-04: 本地每日 06:30 抓取 + 加工 + 自动提交（Windows 任务计划程序入口）
 cd /d "E:\Joker"
@@ -36,6 +39,8 @@ if "%CHANGE_SIZE%"=="0" (
   git push origin main>> "%LOG%" 2>&1
   if errorlevel 1 goto fail
 )
+
+if exist "%CHANGES%" del /q "%CHANGES%"
 
 echo [%date% %time%] ===== run_daily success =====>> "%LOG%"
 endlocal
