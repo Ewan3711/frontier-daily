@@ -1,0 +1,2 @@
+# Windows 批处理必须用 CRLF，否则 cmd.exe 在 chcp 65001 后会错位解析并立即退出
+*.bat text eol=crlf
