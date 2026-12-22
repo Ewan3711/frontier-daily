@@ -6,36 +6,76 @@
     <description>学术与科技前沿资讯每日聚合</description>
     <language>zh-CN</language>
     <item>
-      <title>Efficient Long-Context Attention via Hierarchical KV Compression</title>
-      <link>https://arxiv.org/abs/2612.00025</link>
-      <guid isPermaLink="false">arxiv-2612-00025</guid>
-      <description>论文提出分层 KV 压缩方法，在保持长上下文建模能力的同时显著降低显存占用。在 128K 上下文长度的基准测试中，该方法减少约 45% 的显存消耗，推理速度提升 1.6 倍。</description>
-      <category>ai</category>
-      <pubDate>Sun, 20 Dec 2026 04:30:00 +0800</pubDate>
-    </item>
-    <item>
-      <title>Prime Editing Delivers Stable Trait Improvement in Rice</title>
-      <link>https://www.nature.com/articles/s41477-026-01610-1</link>
-      <guid isPermaLink="false">nature-2612-00033</guid>
-      <description>研究利用先导编辑（Prime Editing）技术在水稻中实现稳定遗传的性状改良，精准修改了目标基因位点且脱靶率极低。该工作为作物精准育种提供了高效且安全的新工具。</description>
-      <category>agri_tech</category>
-      <pubDate>Sun, 20 Dec 2026 04:10:00 +0800</pubDate>
-    </item>
-    <item>
-      <title>Open-Vocabulary 3D Object Detection with Vision-Language Alignment</title>
-      <link>https://arxiv.org/abs/2612.00029</link>
-      <guid isPermaLink="false">arxiv-2612-00029</guid>
-      <description>本文提出开放词汇 3D 目标检测方法，通过视觉-语言特征对齐实现对未见类别的识别。在室内数据集上，该方法对新类别的检测精度较基线提升 9.3 个百分点。</description>
+      <title>DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction</title>
+      <link>https://arxiv.org/abs/2612.35478</link>
+      <guid isPermaLink="false">arxiv-8da27736613b</guid>
+      <description>DMap 将冻结的多视图基础模型表征与高效稠密优化结合，从潜在特征中提取稠密多视图对应，并通过轻量级粗匹配与局部卷积细化降低逐对解码成本。该方法以规则视图图和规则二维像素网格替代不规则点轨迹进行稠密光束法平差，使百万级深度变量可在毫秒级并行边缘化。在 ETH3D、Texture-Poor、TUM RGB-D 与 ETH3D-SLAM 等基准上取得领先精度，ETH3D 相对位姿 AUC@1° 提升至 88.6%。</description>
       <category>cv</category>
-      <pubDate>Sun, 20 Dec 2026 04:50:00 +0800</pubDate>
+      <pubDate>Tue, 22 Dec 2026 02:50:25 +0800</pubDate>
     </item>
     <item>
-      <title>Learning Bipedal Locomotion on Uneven Terrain with Curiosity-Driven Exploration</title>
-      <link>https://arxiv.org/abs/2612.00027</link>
-      <guid isPermaLink="false">arxiv-2612-00027</guid>
-      <description>研究将好奇心驱动探索引入双足机器人步态学习，使策略在未知地形上具备更强的自适应能力。仿真与实机实验表明，该方法在斜坡与碎石路面上的通过率提升 22%。</description>
-      <category>embodied</category>
-      <pubDate>Sun, 20 Dec 2026 05:10:00 +0800</pubDate>
+      <title>Martel: A Persistent 3D World Generator</title>
+      <link>https://arxiv.org/abs/2612.35454</link>
+      <guid isPermaLink="false">arxiv-23a37b7dfaed</guid>
+      <description>Martel 是一种从单张图像生成显式、持久三维世界的生成模型，基于自回归扩散框架扩展至直接建模三维几何与外观。为解决三维训练数据稀缺，方法将三维资产与 RGB-D 捕获统一到体素表示中，并采用先布局大尺度结构、再补全细节的分层生成策略。实验可生成跨度约 80 米、以三维高斯或带 PBR 材质的网格表示的场景，并支持瓦片式扩展、俯视地图控制与三维外扩编辑。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:45:22 +0800</pubDate>
+    </item>
+    <item>
+      <title>GenDynA: Generating 4D Surface Dynamics for Static Avatars from Video Diffusion Priors</title>
+      <link>https://arxiv.org/abs/2612.35497</link>
+      <guid isPermaLink="false">arxiv-87989d02d3a4</guid>
+      <description>GenDynA 提出一种从静止姿态图像重建的静态纹理模板出发、无需额外受试者动作捕捉即可学习动态可动画化身的方法。该方法结合运动驱动与视角插值视频扩散模型，合成多视角同步动作视频，并通过对应引导粗对齐和基于法线的表面细化恢复时空一致的4D表面序列，用于监督神经化身学习。实验表明，该方法能捕捉裙子等宽松衣物的大幅动态形变，并优于现有单样本化身创建基线。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:55:35 +0800</pubDate>
+    </item>
+    <item>
+      <title>Omni-Agent: Harnessing Agents for Any Modality</title>
+      <link>https://arxiv.org/abs/2612.35524</link>
+      <guid isPermaLink="false">arxiv-44f6e964bffd</guid>
+      <description>Omni-Agent 是一个开源智能体框架，使任意大语言模型无需训练即可感知、理解并推理任意模态数据。其 Sense 层针对十一种数据形态挂载感知算子，在字节层面验证文件解码方式并由粗到细读取内容；Mind 层沿独立轨迹求解问题，并在结果不一致时重新测量文件。在十个骨干模型（三个 GPT 模型与七个 9B 至 552B 开源权重模型）上，相比仅使用工具的智能体，该方法在困难任务上的感知提升 10.1 分、总体答案准确率平均提升 8.8 分，且所有骨干模型均有增益。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:59:52 +0800</pubDate>
+    </item>
+    <item>
+      <title>One Object, Many Forms: Equivariant Object Representations in Vision Foundation Models via Post-Training</title>
+      <link>https://arxiv.org/abs/2612.35491</link>
+      <guid isPermaLink="false">arxiv-acb6334eb457</guid>
+      <description>该工作研究视觉基础模型在保持物体身份不变的变换（如位置、姿态、背景和场景组成变化）下的等变性，并提出成对图像基准 ObjectIP-Bench。评估发现 DINO 与 V-JEPA 在中大尺度变换下特征漂移明显；为此作者提出结合局部特征匹配损失与全局一致性损失的后训练方法，仅用合成数据训练即可显著提升等变性，并在视频目标跟踪、对应估计和个性化表征学习等真实下游任务上取得增益。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:54:12 +0800</pubDate>
+    </item>
+    <item>
+      <title>SyncStream: Implicit Two-View Video Streaming</title>
+      <link>https://arxiv.org/abs/2612.35477</link>
+      <guid isPermaLink="false">arxiv-31e2b13ce622</guid>
+      <description>SyncStream 提出一种隐式少步生成模型，可在每个视频块仅用四步去噪的情况下联合流式生成同一动态场景的两个同步视角，首帧约一秒内即可输出。该模型用同一个网络统一处理文本到双视角生成与视频重打角两类任务，推理阶段不做任何场景几何重建，仅在训练时借助三维网络提供视角相对位姿奖励，并结合来自双向双视角教师的 DMD 蒸馏与 GRPO 强化学习。实验显示，其位姿误差低于教师模型，生成 81 帧双视角视频的速度约快 24 倍；在多视角生成中，其位姿精度高于基于重建的 MV-Forcing，稳态帧率约为后者的 2.5 倍，并能处理长度为训练长度两倍的视频。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:50:11 +0800</pubDate>
+    </item>
+    <item>
+      <title>Driving-LRM: 4D Large Reconstruction Model for Driving Scenes</title>
+      <link>https://arxiv.org/abs/2612.35513</link>
+      <guid isPermaLink="false">arxiv-14298ccbef7f</guid>
+      <description>本文提出 Driving-LRM，一种面向驾驶场景的 4D 大型重建模型，其核心是时空 BEV 解码器：该解码器将多视角 token 提升为逐时刻的体素体积，并通过多尺度时间与帧级空间交叉注意力来细化以 patch 为中心的查询。借助前馈重建，该模型能把真实驾驶视频序列转换为可靠且时间连贯的 3D 表示，为高保真驾驶仿真和自动驾驶开发提供基础。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:59:01 +0800</pubDate>
+    </item>
+    <item>
+      <title>Atlas: Persistent Spatial Memory for Map-Grounded World Generation</title>
+      <link>https://arxiv.org/abs/2612.35528</link>
+      <guid isPermaLink="false">arxiv-9fd82726af07</guid>
+      <description>本文提出 Atlas，一种面向地图锚定世界生成的持久空间记忆方法：模型同时生成第一人称视角画面与可扩展的俯视抽象地图，并将记忆单元绑定到地图位置，从而按空间位置而非时间循环读写与更新记忆。在 Minecraft 村庄实验中，Atlas 返回地图内已探索区域时能以 77% 的比例还原此前见过的生物身份，而基于帧检索、3D 世界状态和潜在寄存器的基线最高仅 21%；该方法还可处理动态场景，并支持多角色共享同一记忆。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:59:59 +0800</pubDate>
+    </item>
+    <item>
+      <title>LoupeAD: Training-Free Matched-Window Retrieval for Few-Shot Industrial Anomaly Detection</title>
+      <link>https://arxiv.org/abs/2612.35470</link>
+      <guid isPermaLink="false">arxiv-a3594f927624</guid>
+      <description>LoupeAD 提出一种无需训练的少样本工业异常检测方法，通过匹配局部窗口进行检索，解决冻结特征检测器将整图缩放到固定尺寸后微小缺陷难以定位的问题。该方法用冻结的 DINOv3-B/16 编码查询图像与参考图像的四个重叠角窗口，在共享特征库中做余弦最近邻检索，并用 RGB 引导滤波细化拼接异常图，另用一个额外裁剪区域细化图像级评分。在 VisA 和 MVTec AD 上，四样本像素 AP 从 59.77% 提升至 62.55%，1 至 8 样本平均达到 61.02% 像素 AP 与 95.95% 图像 AUROC（VisA-12），以及 71.04% 与 97.65%（MVTec AD-15）。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:48:15 +0800</pubDate>
     </item>
     <item>
       <title>Masked Video-Action Prediction</title>
@@ -52,14 +92,6 @@
       <description>本文提出 R3DBridge，这是首个在完整结构化潜在（SLAT）表征空间上构建的桥接框架，可将预训练的图像到 3D 生成器（如 TRELLIS）改造成统一的 3D 修复模型。不同于从噪声重新生成并把输入当作附加条件，该方法以退化资产为起点，跨稀疏体素结构与逐体素潜在两个阶段进行传输，并通过轻量编码适配器、活跃体素置信度和中性码构建位于流形上的潜在源。在补全、去噪与超分联合训练下，单一模型可同时恢复几何与外观，效果优于专用方法以及同骨干的重生成基线。</description>
       <category>cv</category>
       <pubDate>Fri, 18 Dec 2026 11:55:36 +0800</pubDate>
-    </item>
-    <item>
-      <title>DuckDB 2.0: Embedded Analytical SQL Engine with Vectorized Execution</title>
-      <link>https://github.com/duckdb/duckdb</link>
-      <guid isPermaLink="false">github-2612-00035</guid>
-      <description>DuckDB 发布 2.0 版本，进一步优化向量化执行引擎并扩展对云存储格式的原生支持。新版在复杂分析查询上的性能提升约 30%，持续巩固其作为嵌入式分析引擎的地位。</description>
-      <category>opensource</category>
-      <pubDate>Sun, 20 Dec 2026 03:40:00 +0800</pubDate>
     </item>
     <item>
       <title>Beyond Scene Geometry: Benchmarking and Enhancing Embodied Metric Reasoning</title>
@@ -86,14 +118,6 @@
       <pubDate>Fri, 18 Dec 2026 12:21:57 +0800</pubDate>
     </item>
     <item>
-      <title>Satellite-Based Monitoring of Crop Water Stress at Field Scale</title>
-      <link>https://www.nature.com/articles/s43016-026-00908-3</link>
-      <guid isPermaLink="false">nature-2612-00031</guid>
-      <description>研究利用多光谱卫星影像实现田块尺度的作物水分胁迫监测，结合热红外与植被指数构建综合评估模型。验证结果表明，该方法可提前一周识别干旱胁迫，为灌溉决策争取时间。</description>
-      <category>smart_agri</category>
-      <pubDate>Sun, 20 Dec 2026 05:30:00 +0800</pubDate>
-    </item>
-    <item>
       <title>CoWM-Forecast: A Collaborative Occupancy World Model for Dynamic 4D Scene Forecasting</title>
       <link>https://arxiv.org/abs/2612.29959</link>
       <guid isPermaLink="false">arxiv-b3ee6c88dd79</guid>
@@ -110,6 +134,14 @@
       <pubDate>Fri, 18 Dec 2026 12:15:30 +0800</pubDate>
     </item>
     <item>
+      <title>AgriVFMBench: Are Vision Foundation Models Ready for Agricultural Robots in the Field?</title>
+      <link>https://arxiv.org/abs/2612.35027</link>
+      <guid isPermaLink="false">arxiv-2f139df7483f</guid>
+      <description>该工作提出开放基准 AgriVFMBench，覆盖地面机器人、无人机、手持与固定相机采集的九个数据集和五类田间任务，并在统一协议下评估17个通用视觉基础模型、农业视觉基础模型及ImageNet预训练骨干网络，同时关注嵌入式部署的计算与能耗约束。结果表明，通用视觉基础模型仍是农业感知的有力候选，但其适用性取决于具体任务和部署条件；ConvNeXt-T等紧凑模型在精度与效率之间表现较好。研究还给出了骨干网络选型建议，并开源基准以推动农业视觉基础模型发展。</description>
+      <category>smart_agri</category>
+      <pubDate>Mon, 21 Dec 2026 23:33:36 +0800</pubDate>
+    </item>
+    <item>
       <title>FutureBench: Temporal Generalization and Encoding Sensitivity in AI-Generated Image Detection</title>
       <link>https://arxiv.org/abs/2612.30021</link>
       <guid isPermaLink="false">arxiv-457884b1b727</guid>
@@ -118,28 +150,12 @@
       <pubDate>Fri, 18 Dec 2026 12:27:38 +0800</pubDate>
     </item>
     <item>
-      <title>Open-Source Embedding Models with Multilingual Retrieval Benchmark</title>
-      <link>https://huggingface.co/datasets/embedding-benchmark/multilingual</link>
-      <guid isPermaLink="false">hf-2612-00026</guid>
-      <description>Hugging Face 发布多语言嵌入模型评测基准，覆盖 40 余种语言的检索任务并公开基线模型权重。该基准为跨语言语义检索研究提供了统一且可复现的评估标准。</description>
-      <category>ai</category>
-      <pubDate>Sun, 20 Dec 2026 02:40:00 +0800</pubDate>
-    </item>
-    <item>
-      <title>Model Context Protocol Server Registry Opens to the Public</title>
-      <link>https://huggingface.co/mcp</link>
-      <guid isPermaLink="false">hf-2612-00036</guid>
-      <description>Hugging Face 上线 Model Context Protocol（MCP）服务器公开注册表，方便开发者发现与复用标准化工具接口。此举有望加速 AI 应用与外部工具的生态互联。</description>
-      <category>opensource</category>
-      <pubDate>Sun, 20 Dec 2026 01:45:00 +0800</pubDate>
-    </item>
-    <item>
-      <title>MuJoCo X: Next-Generation Physics Simulation for Robotics</title>
-      <link>https://github.com/google-deepmind/mujoco</link>
-      <guid isPermaLink="false">github-2612-00028</guid>
-      <description>MuJoCo 推出新一代物理仿真引擎，重构了接触求解器并提升大规模并行仿真性能。新版在保持数值稳定性的同时，将复杂场景的仿真速度提升约 1.8 倍。</description>
-      <category>embodied</category>
-      <pubDate>Sun, 20 Dec 2026 03:00:00 +0800</pubDate>
+      <title>Toward Autonomous Navigation for Agriculture Robots in Orchard Farming</title>
+      <link>https://arxiv.org/abs/2612.33983</link>
+      <guid isPermaLink="false">arxiv-c77ebce317c1</guid>
+      <description>本文设计并实现了一台用于果园自主导航与农药喷洒作业的农业机器人，提出基于双目相机视觉识别作物行的导航框架，并将 RTK-GNSS、视觉里程计与 IMU 数据进行传感器融合定位。针对树冠遮挡导致信号不稳、作物分布不均与障碍物等问题，作者提出一种基于动态窗口法（DWA）的混合控制器，无需在行跟随与参考轨迹跟踪等模式间切换即可稳定沿果树行行驶。系统基于 ROS2 实现，经多种复杂环境仿真及真实果园实验验证，并详细给出了软硬件模块设计。</description>
+      <category>smart_agri</category>
+      <pubDate>Mon, 21 Dec 2026 12:20:16 +0800</pubDate>
     </item>
     <item>
       <title>Geometry-Aware 3D Scene Graphs for Occlusion Reasoning in Agricultural Robotics</title>
@@ -156,14 +172,6 @@
       <description>该文发布 AerialYield-T2M，一个来自商业温室的真实 RGB 番茄数据集，包含 677 帧（535 张近距离手机图像与 142 张无人机图像），共 14,303 个手工标注的番茄实例，划分为六个成熟度阶段。数据同时提供多边形、类别语义与整体果实掩膜、边界框、分类裁剪图、图像级可见果实计数及采集元数据，并附分块划分的训练/验证/测试集与四类任务（分类、分割、检测、计数）的参考基线，以及跨采集会话与跨模态测试用于评估采集条件漂移。该数据集以 CC BY 4.0 协议公开于 Zenodo，可支撑遮挡、光照变化与尺度变化条件下的成熟度评估研究。</description>
       <category>smart_agri</category>
       <pubDate>Mon, 14 Dec 2026 20:12:05 +0800</pubDate>
-    </item>
-    <item>
-      <title>Conditional Diffusion for Extreme Weather Image Super-Resolution</title>
-      <link>https://arxiv.org/abs/2612.00030</link>
-      <guid isPermaLink="false">arxiv-2612-00030</guid>
-      <description>研究提出条件扩散模型用于极端天气下的图像超分辨率重建，有效去除雨雾与噪点干扰。在真实恶劣天气数据集上，重建图像的感知质量指标显著优于传统方法。</description>
-      <category>cv</category>
-      <pubDate>Sun, 20 Dec 2026 01:20:00 +0800</pubDate>
     </item>
     <item>
       <title>From mechanistic simulation to agentic operational intelligence for adaptive and sustainable wastewater treatment</title>
@@ -198,12 +206,12 @@
       <pubDate>Wed, 16 Dec 2026 01:50:48 +0800</pubDate>
     </item>
     <item>
-      <title>Graph Neural Networks for Agricultural Supply Chain Risk Prediction</title>
-      <link>https://arxiv.org/abs/2612.00032</link>
-      <guid isPermaLink="false">arxiv-2612-00032</guid>
-      <description>本文构建图神经网络模型预测农产品供应链风险，综合考虑价格、物流与天气等多源因素。在历史数据回测中，模型对供应中断预警的准确率达到 83%，优于传统时序预测方法。</description>
-      <category>smart_agri</category>
-      <pubDate>Sun, 20 Dec 2026 02:15:00 +0800</pubDate>
+      <title>AI readers of medical images share more misses with each other than with human readers</title>
+      <link>https://arxiv.org/abs/2612.35396</link>
+      <guid isPermaLink="false">arxiv-328ed4261292</guid>
+      <description>该研究基于8种模态、34个数据集的28万余张医学图像，比较45个AI阅片系统与7个数据集专家标注在胸片、头颅CT和前列腺病理中的漏诊重叠情况。结果显示，在匹配假阳性率下，放射科医生水平的AI能发现与另一位标注者相近数量的漏诊；但不同开发者或模型家族的AI之间共享的漏诊显著多于AI与人类标注者之间，且同一来源数据训练的模型对更易共享漏诊。研究表明一个AI系统比第二个AI系统更适合替代人类阅片者，并可通过漏诊重叠分析筛选互补的人机组合用于临床评估。</description>
+      <category>cv</category>
+      <pubDate>Tue, 22 Dec 2026 02:16:25 +0800</pubDate>
     </item>
     <item>
       <title>From Words to Rows: Prompt-Conditioned Real-Time Semantic Mapping for Agricultural Robots</title>
@@ -236,14 +244,6 @@
       <description>该文将非结构化户外条件下的近地土壤制图形式化为一个综合科学问题，融合连续近地RGB观测与稀疏异步原位传感器测量，以推断土壤空间属性及预测不确定性。作者提出以SOP Mapping田间作业与多模态同步协议为核心的五模块系统架构，涵盖视觉基础表征、不确定性感知预测、地理空间插值与农艺决策支持，并列出四个开放研究问题。原型部署（N=242个同步样本）验证了氮素从视觉到化学信号的可恢复性（OOF R²=0.24），同时显示亚表层常量营养元素与空间制图仍存在显著研究空间。</description>
       <category>smart_agri</category>
       <pubDate>Sun, 29 Nov 2026 14:36:59 +0800</pubDate>
-    </item>
-    <item>
-      <title>InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation</title>
-      <link>https://arxiv.org/abs/2612.29980</link>
-      <guid isPermaLink="false">arxiv-aec5fda21c0f</guid>
-      <description>InterHarness 是一个仿真框架，让编码智能体通过不断扩展的技能库编写程序，无需任务演示即可合成机器人本体原生、含灵巧手物接触的全身移动操作数据。每个技能结合代码规划的 kinematic 参考、经物理验证的抓取、稀疏全身跟踪器和可执行检查，并由视觉语言评论器审查渲染 rollout、将批评转化为新检查。一周内为 G1、H2 和 SMPL-X 生成 60 多个任务程序及 G1 上超过 70 小时经检查数据，将手物穿透从 30–47% 降至 1% 以下、物体漂浮从 10–35% 降至至多 1%，并提升运动多样性。</description>
-      <category>embodied</category>
-      <pubDate>Fri, 18 Dec 2026 11:40:57 +0800</pubDate>
     </item>
   </channel>
 </rss>

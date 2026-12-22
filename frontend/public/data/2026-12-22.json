@@ -1,0 +1,575 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T17:11:42+08:00",
+  "digest_summary": "今日主线集中在三维/四维生成与持久化世界建模：GenDynA 从视频扩散先验学习静态化身的 4D 表面动态，DMap 以稠密匹配与规则网格光束法平差提升重建精度，Martel 与 Atlas 分别从单图和地图锚定视角构建可扩展、可记忆的持久三维世界，SyncStream 与 Driving-LRM 则把双视角流式生成和驾驶场景 4D 重建推向实用。视觉基础模型的评测与后训练同样活跃：ObjectIP-Bench 揭示 DINO、V-JEPA 在物体身份不变变换下的等变性不足并提出合成数据后训练方案，AgriVFMBench 系统评估 17 个基础模型在田间农业机器人任务与嵌入式约束下的表现，LoupeAD 以无需训练的局部窗口检索改善少样本工业异常检测，另有果园自主导航机器人与医学影像 AI 漏诊重叠性的大规模分析。智能体与科研流程方向，Omni-Agent 提出免训练、跨十一种模态的通用智能体框架，OpenAI 则给出衡量智能体介导科研中人类监督程度的方法。工程与产品侧，OpenAI 发布 GPT-6.2 Cyber、GPT-Live-1.2 全双工视频与 ChatGPT Intelligent UI，并披露在 Etched 芯片上 28 小时内将内核优化至预估性能上限 97% 的推理加速实践，以及 Qodo 用更强模型实现更快、更省 token 的代码评审。",
+  "items": [
+    {
+      "id": "arxiv-87989d02d3a4",
+      "title_en": "GenDynA: Generating 4D Surface Dynamics for Static Avatars from Video Diffusion Priors",
+      "summary_zh": "GenDynA 提出一种从静止姿态图像重建的静态纹理模板出发、无需额外受试者动作捕捉即可学习动态可动画化身的方法。该方法结合运动驱动与视角插值视频扩散模型，合成多视角同步动作视频，并通过对应引导粗对齐和基于法线的表面细化恢复时空一致的4D表面序列，用于监督神经化身学习。实验表明，该方法能捕捉裙子等宽松衣物的大幅动态形变，并优于现有单样本化身创建基线。",
+      "highlights_zh": [
+        "无需受试者特定表演捕捉，仅依赖静止姿态图像构建静态模板。",
+        "利用视频扩散先验生成多视角同步4D表演，并通过网格注册获得时空一致表面监督。",
+        "可处理宽松衣物和大动作形变，在单样本化身创建任务上优于现有基线。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35497",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "4D avatar",
+        "video diffusion",
+        "clothing dynamics",
+        "neural rendering",
+        "avatar animation"
+      ],
+      "score": 90,
+      "published_at": "2026-12-22T02:55:35+08:00"
+    },
+    {
+      "id": "arxiv-8da27736613b",
+      "title_en": "DMap: Efficient Dense Matching and Bundle Adjustment for Accurate 3D Reconstruction",
+      "summary_zh": "DMap 将冻结的多视图基础模型表征与高效稠密优化结合，从潜在特征中提取稠密多视图对应，并通过轻量级粗匹配与局部卷积细化降低逐对解码成本。该方法以规则视图图和规则二维像素网格替代不规则点轨迹进行稠密光束法平差，使百万级深度变量可在毫秒级并行边缘化。在 ETH3D、Texture-Poor、TUM RGB-D 与 ETH3D-SLAM 等基准上取得领先精度，ETH3D 相对位姿 AUC@1° 提升至 88.6%。",
+      "highlights_zh": [
+        "利用冻结多视图主干潜特征提取稠密对应，兼顾全局鲁棒性与亚像素几何约束。",
+        "以规则视图图上的稠密变形直接进入优化，避免关键点量化与轨迹合并，实现毫秒级并行边缘化。",
+        "在无序与序列基准上达到先进精度，ETH3D 相对位姿 AUC@1° 达 88.6%。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35478",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "3D重建",
+        "稠密匹配",
+        "光束法平差",
+        "多视图几何",
+        "视觉定位"
+      ],
+      "score": 91,
+      "published_at": "2026-12-22T02:50:25+08:00"
+    },
+    {
+      "id": "arxiv-44f6e964bffd",
+      "title_en": "Omni-Agent: Harnessing Agents for Any Modality",
+      "summary_zh": "Omni-Agent 是一个开源智能体框架，使任意大语言模型无需训练即可感知、理解并推理任意模态数据。其 Sense 层针对十一种数据形态挂载感知算子，在字节层面验证文件解码方式并由粗到细读取内容；Mind 层沿独立轨迹求解问题，并在结果不一致时重新测量文件。在十个骨干模型（三个 GPT 模型与七个 9B 至 552B 开源权重模型）上，相比仅使用工具的智能体，该方法在困难任务上的感知提升 10.1 分、总体答案准确率平均提升 8.8 分，且所有骨干模型均有增益。",
+      "highlights_zh": [
+        "提出无需训练的开源全模态智能体框架，可让任意大语言模型处理任意模态数据。",
+        "Sense 层在字节层面验证解码并由粗到细读取内容，Mind 层通过独立轨迹与分歧重测提升可靠性。",
+        "在十个骨干模型上均取得增益，困难任务感知提升 10.1 分，总体答案准确率平均提升 8.8 分。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35524",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "omni-modal",
+        "agent",
+        "LLM",
+        "multimodal perception",
+        "open-source"
+      ],
+      "score": 90,
+      "published_at": "2026-12-22T02:59:52+08:00"
+    },
+    {
+      "id": "arxiv-acb6334eb457",
+      "title_en": "One Object, Many Forms: Equivariant Object Representations in Vision Foundation Models via Post-Training",
+      "summary_zh": "该工作研究视觉基础模型在保持物体身份不变的变换（如位置、姿态、背景和场景组成变化）下的等变性，并提出成对图像基准 ObjectIP-Bench。评估发现 DINO 与 V-JEPA 在中大尺度变换下特征漂移明显；为此作者提出结合局部特征匹配损失与全局一致性损失的后训练方法，仅用合成数据训练即可显著提升等变性，并在视频目标跟踪、对应估计和个性化表征学习等真实下游任务上取得增益。",
+      "highlights_zh": [
+        "提出 ObjectIP-Bench，系统评估视觉基础模型在保持物体身份变换下的等变性。",
+        "揭示 DINO 和 V-JEPA 在姿态变化与场景杂乱下存在显著特征漂移。",
+        "局部匹配与全局一致性双目标后训练仅用合成数据，却在多个真实下游任务上有效。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35491",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "视觉基础模型",
+        "等变性",
+        "自监督学习",
+        "基准测试",
+        "后训练"
+      ],
+      "score": 90,
+      "published_at": "2026-12-22T02:54:12+08:00"
+    },
+    {
+      "id": "arxiv-23a37b7dfaed",
+      "title_en": "Martel: A Persistent 3D World Generator",
+      "summary_zh": "Martel 是一种从单张图像生成显式、持久三维世界的生成模型，基于自回归扩散框架扩展至直接建模三维几何与外观。为解决三维训练数据稀缺，方法将三维资产与 RGB-D 捕获统一到体素表示中，并采用先布局大尺度结构、再补全细节的分层生成策略。实验可生成跨度约 80 米、以三维高斯或带 PBR 材质的网格表示的场景，并支持瓦片式扩展、俯视地图控制与三维外扩编辑。",
+      "highlights_zh": [
+        "从单张图像生成显式且视角一致的持久三维世界，而非仅生成新视角图像。",
+        "融合三维资产与 RGB-D 数据构建统一体积表示，缓解原生三维生成训练数据不足。",
+        "支持约 80 米尺度场景、无限瓦片扩展，以及基于俯视地图和三维外扩的控制与编辑。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35454",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "cs.CV",
+        "cs.AI",
+        "3D生成",
+        "世界模型",
+        "扩散模型"
+      ],
+      "score": 91,
+      "published_at": "2026-12-22T02:45:22+08:00"
+    },
+    {
+      "id": "arxiv-9fd82726af07",
+      "title_en": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
+      "summary_zh": "本文提出 Atlas，一种面向地图锚定世界生成的持久空间记忆方法：模型同时生成第一人称视角画面与可扩展的俯视抽象地图，并将记忆单元绑定到地图位置，从而按空间位置而非时间循环读写与更新记忆。在 Minecraft 村庄实验中，Atlas 返回地图内已探索区域时能以 77% 的比例还原此前见过的生物身份，而基于帧检索、3D 世界状态和潜在寄存器的基线最高仅 21%；该方法还可处理动态场景，并支持多角色共享同一记忆。",
+      "highlights_zh": [
+        "记忆按地图位置而非生成时间索引，克服了帧检索成本随生成长度增长及存储帧过期的问题。",
+        "Minecraft 村庄返回场景的生物身份恢复率达 77%，显著优于帧检索、3D 世界状态与潜在寄存器基线（最高 21%）。",
+        "支持动态场景下的记忆更新，并可在地图锚定下于多个角色之间共享记忆。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35528",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "cs.CV",
+        "world model",
+        "spatial memory",
+        "video generation",
+        "Minecraft"
+      ],
+      "score": 89,
+      "published_at": "2026-12-22T02:59:59+08:00"
+    },
+    {
+      "id": "arxiv-31e2b13ce622",
+      "title_en": "SyncStream: Implicit Two-View Video Streaming",
+      "summary_zh": "SyncStream 提出一种隐式少步生成模型，可在每个视频块仅用四步去噪的情况下联合流式生成同一动态场景的两个同步视角，首帧约一秒内即可输出。该模型用同一个网络统一处理文本到双视角生成与视频重打角两类任务，推理阶段不做任何场景几何重建，仅在训练时借助三维网络提供视角相对位姿奖励，并结合来自双向双视角教师的 DMD 蒸馏与 GRPO 强化学习。实验显示，其位姿误差低于教师模型，生成 81 帧双视角视频的速度约快 24 倍；在多视角生成中，其位姿精度高于基于重建的 MV-Forcing，稳态帧率约为后者的 2.5 倍，并能处理长度为训练长度两倍的视频。",
+      "highlights_zh": [
+        "单一隐式网络统一文本到双视角生成与视频重打角，推理时无需重建三维几何",
+        "训练结合双向双视角教师的 DMD 蒸馏与基于相对位姿奖励的 GRPO，仅在首帧定义的奖励即可提升整段视频的位姿精度",
+        "相比教师模型，生成 81 帧双视角视频的速度约快 24 倍且位姿误差更低；在重打角任务中，相机误差与处理时间均为对比隐式方法中最低"
+      ],
+      "url": "https://arxiv.org/abs/2612.35477",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "video generation",
+        "streaming",
+        "multi-view",
+        "distillation",
+        "reinforcement learning"
+      ],
+      "score": 90,
+      "published_at": "2026-12-22T02:50:11+08:00"
+    },
+    {
+      "id": "arxiv-a3594f927624",
+      "title_en": "LoupeAD: Training-Free Matched-Window Retrieval for Few-Shot Industrial Anomaly Detection",
+      "summary_zh": "LoupeAD 提出一种无需训练的少样本工业异常检测方法，通过匹配局部窗口进行检索，解决冻结特征检测器将整图缩放到固定尺寸后微小缺陷难以定位的问题。该方法用冻结的 DINOv3-B/16 编码查询图像与参考图像的四个重叠角窗口，在共享特征库中做余弦最近邻检索，并用 RGB 引导滤波细化拼接异常图，另用一个额外裁剪区域细化图像级评分。在 VisA 和 MVTec AD 上，四样本像素 AP 从 59.77% 提升至 62.55%，1 至 8 样本平均达到 61.02% 像素 AP 与 95.95% 图像 AUROC（VisA-12），以及 71.04% 与 97.65%（MVTec AD-15）。",
+      "highlights_zh": [
+        "局部窗口匹配使查询与参考 patch 在同一局部上下文中编码，提升微小缺陷的最近邻检索效果。",
+        "无需训练即可在少样本设置下取得 VisA 与 MVTec AD 的像素级和图像级检测提升。",
+        "代码、数据划分与演示已开源。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35470",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "few-shot anomaly detection",
+        "industrial inspection",
+        "training-free",
+        "DINOv3",
+        "retrieval"
+      ],
+      "score": 89,
+      "published_at": "2026-12-22T02:48:15+08:00"
+    },
+    {
+      "id": "arxiv-14298ccbef7f",
+      "title_en": "Driving-LRM: 4D Large Reconstruction Model for Driving Scenes",
+      "summary_zh": "本文提出 Driving-LRM，一种面向驾驶场景的 4D 大型重建模型，其核心是时空 BEV 解码器：该解码器将多视角 token 提升为逐时刻的体素体积，并通过多尺度时间与帧级空间交叉注意力来细化以 patch 为中心的查询。借助前馈重建，该模型能把真实驾驶视频序列转换为可靠且时间连贯的 3D 表示，为高保真驾驶仿真和自动驾驶开发提供基础。",
+      "highlights_zh": [
+        "提出时空 BEV 解码器，将多视角 token 提升为逐时刻体素，并用多尺度时间与帧级空间交叉注意力细化查询。",
+        "通过前馈方式从真实视频序列重建时间连贯的 4D 场景表示，缓解稀疏观测与复杂运动带来的困难。",
+        "面向驾驶仿真的高保真、时空一致渲染，有助于缩小 sim-to-real 差距。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35513",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "cs.CV",
+        "cs.RO",
+        "4D重建",
+        "驾驶场景仿真",
+        "前馈重建"
+      ],
+      "score": 90,
+      "published_at": "2026-12-22T02:59:01+08:00"
+    },
+    {
+      "id": "arxiv-2f139df7483f",
+      "title_en": "AgriVFMBench: Are Vision Foundation Models Ready for Agricultural Robots in the Field?",
+      "summary_zh": "该工作提出开放基准 AgriVFMBench，覆盖地面机器人、无人机、手持与固定相机采集的九个数据集和五类田间任务，并在统一协议下评估17个通用视觉基础模型、农业视觉基础模型及ImageNet预训练骨干网络，同时关注嵌入式部署的计算与能耗约束。结果表明，通用视觉基础模型仍是农业感知的有力候选，但其适用性取决于具体任务和部署条件；ConvNeXt-T等紧凑模型在精度与效率之间表现较好。研究还给出了骨干网络选型建议，并开源基准以推动农业视觉基础模型发展。",
+      "highlights_zh": [
+        "构建覆盖五类田间任务、九个数据集和17个骨干网络的统一农业视觉基础模型评测基准。",
+        "评测兼顾田间感知性能与机载部署约束，指出通用视觉基础模型仍具竞争力但需按任务选型。",
+        "发现ConvNeXt-T等紧凑模型具有较好的精度—效率折中，并提供实践选型指南与开源资源。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35027",
+      "source": "arXiv cs.CV",
+      "channel": "smart_agri",
+      "tags": [
+        "cs.CV",
+        "cs.RO",
+        "benchmark",
+        "vision foundation models",
+        "agricultural robots"
+      ],
+      "score": 83,
+      "published_at": "2026-12-21T23:33:36+08:00"
+    },
+    {
+      "id": "arxiv-c77ebce317c1",
+      "title_en": "Toward Autonomous Navigation for Agriculture Robots in Orchard Farming",
+      "summary_zh": "本文设计并实现了一台用于果园自主导航与农药喷洒作业的农业机器人，提出基于双目相机视觉识别作物行的导航框架，并将 RTK-GNSS、视觉里程计与 IMU 数据进行传感器融合定位。针对树冠遮挡导致信号不稳、作物分布不均与障碍物等问题，作者提出一种基于动态窗口法（DWA）的混合控制器，无需在行跟随与参考轨迹跟踪等模式间切换即可稳定沿果树行行驶。系统基于 ROS2 实现，经多种复杂环境仿真及真实果园实验验证，并详细给出了软硬件模块设计。",
+      "highlights_zh": [
+        "提出融合 RTK-GNSS、视觉里程计与 IMU 的定位方案，缓解树冠下信号不稳定问题",
+        "基于 DWA 的混合控制器统一行跟随与轨迹跟踪，减少模式切换需求",
+        "ROS2 实现并经仿真与真实果园双重验证，公开软硬件模块细节"
+      ],
+      "url": "https://arxiv.org/abs/2612.33983",
+      "source": "arXiv cs.RO",
+      "channel": "smart_agri",
+      "tags": [
+        "cs.RO",
+        "eess.SP",
+        "eess.SY",
+        "果园自主导航",
+        "传感器融合"
+      ],
+      "score": 79,
+      "published_at": "2026-12-21T12:20:16+08:00"
+    },
+    {
+      "id": "arxiv-328ed4261292",
+      "title_en": "AI readers of medical images share more misses with each other than with human readers",
+      "summary_zh": "该研究基于8种模态、34个数据集的28万余张医学图像，比较45个AI阅片系统与7个数据集专家标注在胸片、头颅CT和前列腺病理中的漏诊重叠情况。结果显示，在匹配假阳性率下，放射科医生水平的AI能发现与另一位标注者相近数量的漏诊；但不同开发者或模型家族的AI之间共享的漏诊显著多于AI与人类标注者之间，且同一来源数据训练的模型对更易共享漏诊。研究表明一个AI系统比第二个AI系统更适合替代人类阅片者，并可通过漏诊重叠分析筛选互补的人机组合用于临床评估。",
+      "highlights_zh": [
+        "覆盖8种模态、34个数据集、28万余张图像，系统比较AI-AI与AI-人类阅片者的共享漏诊。",
+        "不同开发者或模型家族的AI之间共享漏诊超出随机水平，在7个数据集中有6个显著。",
+        "提出用共享漏诊指标选择互补的人类与AI阅片者，为临床评估和替代策略提供依据。"
+      ],
+      "url": "https://arxiv.org/abs/2612.35396",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "cs.CV",
+        "医学影像",
+        "AI阅片",
+        "漏诊重叠",
+        "人机协同"
+      ],
+      "score": 76,
+      "published_at": "2026-12-22T02:16:25+08:00"
+    },
+    {
+      "id": "rss-6c6bf9729b70",
+      "title_en": "Introducing OpenAI Voyager",
+      "summary_zh": "OpenAI 宣布推出名为 OpenAI Voyager 的新计划，面向企业与研究人员开放其下一代 AI 能力。该计划旨在帮助用户解决长期存在的难题，并实现此前无法达成的成果。目前公开信息以项目定位为主，具体技术细节与参与方式尚未披露。",
+      "highlights_zh": [
+        "OpenAI 推出新计划 OpenAI Voyager，面向企业与科研用户开放前沿 AI 能力",
+        "目标定位于解决长期难题、实现此前不可行的结果",
+        "暂未公布技术细节与申请方式，值得后续关注"
+      ],
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "OpenAI",
+        "Release",
+        "AI平台",
+        "企业合作"
+      ],
+      "score": 53,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-161319e6b534",
+      "title_en": "GPT-Ada helps physicists make progress on decades-old problems",
+      "summary_zh": "OpenAI 资讯介绍了物理学家在两篇预印本中使用 GPT-Ada 的进展：一是辅助构建加速膨胀宇宙的模型，二是推动标准模型的实时模拟更接近实现。该工作展示了通用人工智能工具在理论物理与复杂科学计算中的辅助价值，有望加速长期难题的探索。",
+      "highlights_zh": [
+        "GPT-Ada 被用于加速膨胀宇宙的建模研究。",
+        "相关探索推动标准模型实时模拟向前迈进。",
+        "体现 AI 辅助基础物理研究的潜力。"
+      ],
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "AI for Science",
+        "Physics",
+        "Cosmology",
+        "Particle Physics",
+        "GPT-Ada"
+      ],
+      "score": 63,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-d89c0cd582d7",
+      "title_en": "From better models to faster inference with Etched",
+      "summary_zh": "OpenAI 介绍了在 Etched 芯片上加速模型推理的工作：团队在 28 小时内构建并优化了 Kimi-K3 的内核，使其达到预估性能上限的 97%。这表明专用推理芯片在较短时间内通过内核层面的定制，就能把性能逼近硬件理论上限，为更高效的模型部署提供了实践参考。",
+      "highlights_zh": [
+        "团队在 28 小时内完成了 Kimi-K3 内核的构建与优化，达到预估性能上限的 97%。",
+        "在 Etched 专用芯片上加速 OpenAI 模型推理，显示内核定制与硬件协同的潜力。",
+        "为推理效率优化和新型 AI 硬件的实际落地提供了可参考案例。"
+      ],
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "Inference",
+        "Etched",
+        "Kernel Optimization",
+        "OpenAI",
+        "AI Hardware"
+      ],
+      "score": 63,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-7937d54a3be5",
+      "title_en": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "summary_zh": "OpenAI 提出一种衡量 AI 研究中人类监督程度的方法，追踪 Codex 在实验设计过程中做出的决策，并统计研究人员识别这些决策的频率。该工作关注智能体介导的科研流程中人类是否仍能有效保持监督，为评估人机协作研究中的可解释性与可控性提供了量化视角。",
+      "highlights_zh": [
+        "追踪 Codex 在实验设计中的关键决策，并测量研究人员识别这些决策的能力。",
+        "聚焦智能体参与科研时的人类监督问题，强调让研究者保持在决策回路中。",
+        "为评估 AI 辅助科研的可控性与透明度提供可量化的观测指标。"
+      ],
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "AI research",
+        "human oversight",
+        "Codex",
+        "agentic AI",
+        "evaluation"
+      ],
+      "score": 63,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-996a2b0ffaad",
+      "title_en": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "summary_zh": "OpenAI 发布 GPT-6.2 Cyber，这是其面向网络安全领域的最新模型，主要支持漏洞研究与二进制逆向工程。该模型通过 Daybreak 平台下的 Daybreak Red 提供早期访问。此举显示大模型正进一步向安全攻防与代码分析等专业场景延伸。",
+      "highlights_zh": [
+        "GPT-6.2 Cyber 聚焦漏洞研究与二进制逆向工程两类安全任务",
+        "通过 Daybreak Red 开放早期访问，属于产品化落地阶段",
+        "反映大模型在网络安全垂直领域的专业化趋势"
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "OpenAI",
+        "网络安全",
+        "漏洞研究",
+        "逆向工程",
+        "产品发布"
+      ],
+      "score": 59,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-d7e1ba763c15",
+      "title_en": "How we built Intelligent UI in ChatGPT",
+      "summary_zh": "OpenAI 介绍了 ChatGPT 中 Intelligent UI 的构建方式：通过新的响应格式、服务端编译器、客户端运行时以及平台原生渲染器，实现界面组件的动态生成与渲染。该方案展示了生成式模型输出与前端渲染管线协同的工程路径，对构建可交互的模型驱动界面具有参考价值。",
+      "highlights_zh": [
+        "采用新的响应格式配合服务端编译器，将模型输出转换为可渲染的界面描述",
+        "客户端运行时与平台原生渲染器分工协作，保证跨平台一致的交互体验",
+        "为模型输出驱动的动态 UI 提供了可复用的工程架构参考"
+      ],
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "UI 渲染",
+        "系统工程",
+        "生成式界面"
+      ],
+      "score": 60,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-3aeade938fba",
+      "title_en": "Introducing GPT-Live-1.2 with full-duplex video",
+      "summary_zh": "OpenAI 发布 GPT-Live-1.2，将全双工视频能力引入 ChatGPT 与 OpenAI API，模型可在观看用户实时分享画面的同时持续聆听并即时回应。该更新把实时视频从单向输入扩展为与语音同步的双向交互，为人机实时协作提供了新的接口形态。",
+      "highlights_zh": [
+        "首次将全双工视频引入 ChatGPT 与 OpenAI API，实现边看边听边回应",
+        "面向实时交互场景，可同时处理视频画面与语音输入输出"
+      ],
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "Release",
+        "full-duplex",
+        "real-time video",
+        "multimodal",
+        "OpenAI"
+      ],
+      "score": 58,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-d0c14dbf5a76",
+      "title_en": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "summary_zh": "Qodo 的代码评审实践显示，使用 GPT-5.6 相比 GPT-5.5 可将评审速度提升约 1.5 倍，同时减少 50% 的 token 消耗；而 GPT-6 让用户实际采纳并修复的缺陷发现占比提高 20%。这表明更强的模型在工程化代码评审场景中能同时改善效率、成本与结果可用性。",
+      "highlights_zh": [
+        "GPT-5.6 使代码评审提速约 1.5 倍，token 用量下降 50%",
+        "GPT-6 将用户采纳处理的缺陷发现比例提升 20%",
+        "体现模型能力升级对代码评审效率、成本与实用性的同步改善"
+      ],
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "代码评审",
+        "LLM 应用",
+        "token 效率",
+        "AI 编程工具",
+        "模型迭代"
+      ],
+      "score": 58,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-f63c4d8b71c5",
+      "title_en": "The next generation of game development",
+      "summary_zh": "OpenAI 使用 GPT-Ada 在两周内开发了两款游戏：与电影制作人合作改编 CRITTERZ，并从零构建 Bite Size Town。该案例展示了生成式 AI 在游戏开发流程中的快速原型与协作能力。",
+      "highlights_zh": [
+        "GPT-Ada 支持两周内完成两款游戏开发",
+        "CRITTERZ 由电影制作人参与改编",
+        "Bite Size Town 从零构建，体现生成式 AI 的端到端开发潜力"
+      ],
+      "url": "https://openai.com/index/next-generation-game-development",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "GPT-Ada",
+        "游戏开发",
+        "OpenAI",
+        "生成式AI",
+        "案例"
+      ],
+      "score": 57,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-1c9692f31592",
+      "title_en": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "summary_zh": "OpenAI 新闻介绍了 Hebbia 借助 GPT-6.3 Astra 在复杂文档分析任务中的表现：达到正确答案所需的步骤减少了 40%。该案例面向交易与尽调团队，目标是减少拼凑数字的时间，把更多精力用于判断数据含义。",
+      "highlights_zh": [
+        "使用 GPT-6.3 Astra 后，Hebbia 得出正确答案的步骤数减少约 40%",
+        "应用场景聚焦交易与尽职调查团队的文档与数据分析",
+        "价值在于把人力从数据整理转向解读与决策判断"
+      ],
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "source": "OpenAI News",
+      "channel": "ai",
+      "tags": [
+        "Hebbia",
+        "GPT-6.3 Astra",
+        "AI Agent",
+        "金融分析",
+        "效率提升"
+      ],
+      "score": 62,
+      "published_at": "2026-12-22T17:07:22+08:00"
+    },
+    {
+      "id": "rss-4655025a1918",
+      "title_en": "How Gemini 4 is helping scientists accelerate their research",
+      "summary_zh": "Google AI Blog 发布文章，介绍 Gemini 4 如何帮助科学家加速科研工作。需要说明的是，原文摘要仅为配图说明（描述半透明磨砂玻璃带、蓝色分子晶格、金色细杆与球体等 3D 数字艺术元素），未包含具体方法、实验或量化结论，因此本条仅能确认主题方向为 AI 辅助科学研究。",
+      "highlights_zh": [
+        "主题为 Gemini 4 在科研场景中的应用，属于 AI for Science 方向。",
+        "原始摘要仅为头图艺术描述，缺乏技术细节与实证数据，信息量有限。",
+        "来源为 Google AI Blog，可作为追踪 Gemini 系列科研能力更新的线索。"
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "source": "Google AI Blog",
+      "channel": "ai",
+      "tags": [
+        "Google DeepMind",
+        "Gemini",
+        "AI for Science",
+        "科研加速",
+        "产品发布"
+      ],
+      "score": 52,
+      "published_at": "2026-12-16T01:30:00+08:00"
+    },
+    {
+      "id": "rss-839530fbda48",
+      "title_en": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+      "summary_zh": "谷歌宣布 Google Finance 新版应用登陆 iOS 平台，支持实时行情追踪投资组合，并借助 AI 提供即时洞察。该发布属于消费级产品更新，主要价值在于让移动端用户更便捷地获取市场数据与智能解读，对科研读者的直接参考意义有限。",
+      "highlights_zh": [
+        "Google Finance 应用正式推出 iOS 版本，可实时追踪投资组合",
+        "引入 AI 即时洞察功能，辅助解读市场数据"
+      ],
+      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "source": "Google AI Blog",
+      "channel": "ai",
+      "tags": [
+        "Google Finance",
+        "iOS",
+        "AI insights",
+        "market data"
+      ],
+      "score": 40,
+      "published_at": "2026-12-18T01:00:00+08:00"
+    },
+    {
+      "id": "rss-a4534d543522",
+      "title_en": "How scientists really use AI, according to new data",
+      "summary_zh": "该条目来自 Google AI Blog，属于“Google AI 与经济：科学中的 AI（早期洞察）”系列，主题是依据新数据揭示科研人员实际如何使用 AI。原始摘要仅为配图说明，未给出具体方法、数据来源或结论，因此可核实的信息有限。该主题对关注 AI 赋能科研的读者具有参考价值，但需查阅原文以获取细节。",
+      "highlights_zh": [
+        "主题为科研人员使用 AI 的真实行为与模式，基于新收集的数据",
+        "隶属 Google AI 与经济系列中的“AI in Science: Early insights”专题",
+        "摘要仅为图片描述，缺乏方法、样本与结论细节，需回溯原文"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "source": "Google AI Blog",
+      "channel": "ai",
+      "tags": [
+        "AI",
+        "Google Research",
+        "AI in Science",
+        "科研应用",
+        "Google DeepMind"
+      ],
+      "score": 54,
+      "published_at": "2026-12-15T23:00:00+08:00"
+    },
+    {
+      "id": "rss-2311d667b147",
+      "title_en": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "summary_zh": "谷歌发布 2026 年度研究回顾，主题聚焦“智能体时代”的研究突破，配图涵盖厨房场景中的机器人、蜂鸟以及 Gemini Neon 与 Gemma 4 等模型相关视觉素材。该条目为年度综述性质，原始摘要仅提供配图说明，未给出具体技术细节或量化结果，可作为了解谷歌年度研究方向的线索。",
+      "highlights_zh": [
+        "谷歌 2026 年度研究回顾，主线为面向智能体时代的研究进展",
+        "配图涉及厨房环境机器人、蜂鸟，以及 Gemini Neon、Gemma 4 等模型",
+        "属综述性内容，摘要信息有限，缺少具体方法与实验数据"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "source": "Google AI Blog",
+      "channel": "ai",
+      "tags": [
+        "AI",
+        "Google DeepMind",
+        "Google Research",
+        "agentic AI",
+        "year in review"
+      ],
+      "score": 52,
+      "published_at": "2026-12-19T00:00:00+08:00"
+    }
+  ]
+}
