@@ -1,6 +1,10 @@
 name: Daily Push
 
 on:
+  # one-time trigger: backfill 2026-12-22 digest; reverted right after
+  push:
+    paths:
+      - '.github/workflows/daily-push.yml'
   # UTC 00:00 = 北京时间 08:00
   schedule:
     - cron: '0 0 * * *'
