@@ -1,7 +1,13 @@
 name: Daily Push
 
 on:
-  # UTC 00:00 = 北京时间 08:00
+  # 数据落地即推送：本地 06:30 任务提交 public-data/ 后自动触发
+  # 不再单纯依赖 GitHub 定时调度（实测 2026-12-23 的 08:00 cron 未触发）
+  push:
+    paths:
+      - 'public-data/index.json'
+      - '.github/workflows/daily-push.yml'
+  # UTC 00:00 = 北京时间 08:00（兜底）
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
@@ -10,7 +16,6 @@ on:
         description: '忽略幂等检查，强制重推'
         type: boolean
         default: false
-
 permissions:
   contents: write
 
