@@ -2,3 +2,5 @@
 *.bat text eol=crlf
 # 哈希清单必须保持 LF，否则 sha256sum -c 会把行尾 CR 当成文件名的一部分
 docs/SHA256SUMS.txt text eol=lf
+# 仓库文本文件统一 LF，确保工作区与 sha256sum 清单哈希一致；仅 .bat 例外
+* text=auto eol=lf
