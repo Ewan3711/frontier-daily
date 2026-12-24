@@ -1,2 +1,4 @@
 # Windows 批处理必须用 CRLF，否则 cmd.exe 在 chcp 65001 后会错位解析并立即退出
 *.bat text eol=crlf
+# 哈希清单必须保持 LF，否则 sha256sum -c 会把行尾 CR 当成文件名的一部分
+docs/SHA256SUMS.txt text eol=lf
