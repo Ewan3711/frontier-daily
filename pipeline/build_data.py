@@ -152,6 +152,14 @@ def generate_rss(public_dir: Path, dates: list[str], max_items: int, max_days: i
     ET.indent(rss, space="  ")
     rss_path = public_dir / "rss.xml"
     ET.ElementTree(rss).write(rss_path, encoding="utf-8", xml_declaration=True)
+    # 插入 XSL 处理指令：浏览器打开时渲染为可读订阅页，RSS 阅读器仍按标准 XML 解析
+    raw = rss_path.read_text(encoding="utf-8")
+    if "<?xml-stylesheet" not in raw:
+        decl, sep, body = raw.partition("\n")
+        rss_path.write_text(
+            decl + sep + '<?xml-stylesheet type="text/xsl" href="rss.xsl"?>\n' + body,
+            encoding="utf-8",
+        )
     logger.info("已生成 rss.xml：%d 条（覆盖 %d 天）", len(entries), min(len(dates), max_days))
     return len(entries)
 
