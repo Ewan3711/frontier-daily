@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   tagline: '聚焦前沿 · 连接科研 · 每日更新',
   description:
     '汇聚人工智能、具身智能、计算机视觉、智慧农业、农业科技与开源社区的高价值资讯，为科研工作者与学生提供高信息密度的每日速览。',
-  rssPath: './data/rss.xml',
+  rssPath: './data/rss.html',
   indexPath: './data/index.json',
   githubUrl: 'https://github.com/Ewan3711/frontier-daily',
   githubLabel: 'GitHub 仓库',
