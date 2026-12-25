@@ -1,0 +1,885 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T06:33:18+08:00",
+  "digest_summary": "今日内容主线之一是基础模型与三维空间智能的深度融合：Disease Foundation 提出从放射报告直接学习病灶检测与分割的预训练损失，实现无需分割掩码的体素级图文对齐；Uspace、PixRenderer、Group-Splat、WorldGPT 与 DaCapo 等工作分别从流式空间推理与重建统一、无 3D VAE 的生成式渲染、射线一致性量化高斯特征分割、几何约束视频合成和分钟级真实感角色替换等角度，推动空间理解与生成的一体化。评测层面，Seasoned Place 通过长期多会话真实场景的 RGB-D、LiDAR 等观测与事件标注，系统考察机器人在时间维度上的场所历史构建、预测与事件推断能力，Allo3DLM 则提出不依赖第一视角视频的环境感知动作描述新任务。农业方向聚焦温室气候控制与田间除草：两项研究分别用可微分预测控制与神经常微分方程经济 MPC 替代精确物理模型，报告了毫秒级在线推理但伴随湿度约束违反与成本上升的权衡；蒸汽注入系统与开源杂草检测器 OpenWeedLocator 则提供非化学除草的工程化方案。开源生态方面，openpilot、PythonRobotics、farmOS、FarmVibes.AI、awesome-lidar 等仓库为自动驾驶、机器人算法、农场数字化与激光雷达感知提供了可复用的软件栈与资源索引。",
+  "items": [
+    {
+      "id": "arxiv-a167bfaaae36",
+      "title_en": "Disease Foundation",
+      "summary_zh": "针对医学视觉-语言模型因粗粒度图文对比学习而漏检仅占少数体素和少量文本词的病灶这一问题，论文提出基础模型 Disease Foundation，直接从放射报告学习病灶检测与分割。其新预训练损失将报告中的病灶描述转化为对病灶存在性、位置和范围的约束，实现无需稀缺分割掩码的体素级图文对齐监督。模型在最多 18.6 万例 3D CT 扫描及报告上训练，在 113 种病灶检测上较 RADAR 平均 AUC 提升 6%，并在下游分割、分类与报告生成任务中优于其他基础模型。",
+      "highlights_zh": [
+        "提出由报告监督的病灶检测与分割预训练方法，无需稀缺的病灶分割掩码，将疾病描述转化为对存在性、位置与范围的约束，实现体素级对齐监督。",
+        "在 18.6 万例 3D CT 上训练，检测 113 种病灶的平均 AUC 比训练数据大一个数量级的 RADAR 高 6%。",
+        "在腹部 CT 的下游病灶分割、分类与报告生成任务上均取得领先，确立了报告监督分割作为对比预训练替代方案的有效性。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41372",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "vision-language model",
+        "medical imaging",
+        "3D CT",
+        "disease segmentation",
+        "foundation model"
+      ],
+      "score": 96,
+      "published_at": "2026-12-25T02:23:35+08:00"
+    },
+    {
+      "id": "arxiv-e6a8b10cd6cd",
+      "title_en": "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots",
+      "summary_zh": "论文提出真实场景基准 Seasoned Place，涵盖两个房间、180 个按时间排序的会话和 362 个物体实例，提供 RGB-D、LiDAR、IMU 观测、持久实例身份、6DoF 位姿与完整网格以及解释物体变化的事件标注。五项任务分别评估场所历史的构建及其在映射、预测和事件推断中的使用。实验表明，时间信息在熟悉日常规律中支持预测，而当时间戳与事件的对应关系被打乱时，事件信息变得关键；在此条件下，向使用历史与时间信息的 LLM 基线加入事件，可将变化物体的容器识别准确率从 39.5% 提升至 79.9%，说明分别评估时间规律与活动上下文对发展“熟练”机器人十分重要。",
+      "highlights_zh": [
+        "构建真实场景长时程基准，含 180 个有序会话与 362 个物体实例，提供多模态观测、持久实例身份和事件标注。",
+        "设计五项任务，分别考察场所历史的构建与其在映射、预测和事件推断中的应用。",
+        "分离评估时间规律与活动上下文：时间戳-事件对应被打乱时，事件信息使变化物体的容器识别准确率由 39.5% 升至 79.9%。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41439",
+      "source": "arXiv cs.RO",
+      "channel": "embodied",
+      "tags": [
+        "cs.RO",
+        "cs.CV",
+        "spatial understanding",
+        "long-term memory",
+        "benchmark"
+      ],
+      "score": 96,
+      "published_at": "2026-12-25T02:58:21+08:00"
+    },
+    {
+      "id": "github-2672a2c60431",
+      "title_en": "commaai/openpilot",
+      "summary_zh": "openpilot 是 comma.ai 开源的机器人操作系统，目前可为 300 多款受支持车型升级驾驶辅助系统。该项目面向量产车提供开放、可复现的 ADAS 软件栈，对自动驾驶与机器人系统研究具有较高参考价值。",
+      "highlights_zh": [
+        "开源机器人操作系统，覆盖 300 余款车型的驾驶辅助升级",
+        "面向量产车的开放 ADAS 软件栈，便于科研复现与二次开发"
+      ],
+      "url": "https://github.com/commaai/openpilot",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "openpilot",
+        "ADAS",
+        "robotics",
+        "自动驾驶",
+        "开源软件"
+      ],
+      "score": 87,
+      "published_at": "2026-12-26T06:29:16+08:00"
+    },
+    {
+      "id": "arxiv-6cb4a3ce874d",
+      "title_en": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+      "summary_zh": "该综述在基础模型时代重新审视场景图的价值，覆盖图像、文本、视频、3D 场景与 4D 序列，分析其时空表示、下游任务支持、构建方式与评估方法。作者提出“状态充分性”视角，逐任务检验场景图是否保留所需全部信息，并指出跨观测实体关联、状态更新以及自估计场景图在动作下变化的预测仍是开放问题。结论认为，当内容需要独立于基础模型核查、跨时间查询、编辑或跨任务复用时，显式场景图仍值得维护，但现有评估缺少跨视角一致性与更新正确性的标准协议。",
+      "highlights_zh": [
+        "提出“状态充分性”分析框架，用于判断场景图是否包含任务所需全部信息。",
+        "基础模型可提供词汇与常识知识，但跨观测实体关联、状态更新及动作下场景图变化预测尚未解决。",
+        "现有评估多依赖稀疏标注一致性，缺少跨视角一致性与更新正确性标准；场景图在需核查、编辑和复用的内容上仍有价值。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41457",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "scene graphs",
+        "multimodal foundation models",
+        "spatial-temporal reasoning",
+        "embodied AI",
+        "evaluation"
+      ],
+      "score": 89,
+      "published_at": "2026-12-25T02:59:57+08:00"
+    },
+    {
+      "id": "arxiv-89b13bcc7125",
+      "title_en": "Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation",
+      "summary_zh": "本文针对基于 3D 高斯泼溅的 3D 场景分割中，二维伪标签跨视角不一致以及 α 混合导致像素特征判别力下降的问题，提出 Group-Splat 方法。该方法将每个高斯特征向量量化到可学习码本中最近的原型，并施加正交约束，使每个高斯明确归属于单一实例组；同时在射线层面鼓励沿射线的高斯共享同一组，以减轻渲染时的特征混合，并采用抗噪声的训练目标提升对不完美伪标签的鲁棒性。实验表明该方法在噪声伪标签监督下取得最先进的分割性能。",
+      "highlights_zh": [
+        "提出码本量化与正交约束，强制每个高斯特征收敛到单一原型，缓解跨视角伪标签冲突导致的特征模糊",
+        "在像素/射线层面鼓励沿射线高斯共享同一组，抑制 α 混合造成的特征判别力退化",
+        "引入抗噪声目标函数，提升对不完美二维伪标签的鲁棒性，取得当前最优分割性能"
+      ],
+      "url": "https://arxiv.org/abs/2612.41358",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "3D Gaussian Splatting",
+        "3D scene segmentation",
+        "feature quantization",
+        "pseudo-label",
+        "instance segmentation"
+      ],
+      "score": 88,
+      "published_at": "2026-12-25T02:11:28+08:00"
+    },
+    {
+      "id": "arxiv-4fc956be8bcb",
+      "title_en": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "summary_zh": "提出原生多模态大模型 Uspace，在单次因果前向中统一流式空间推理与 3D 重建：预测头直接从隐藏状态解码每帧稠密深度和相机位姿，同一状态用于回答问题并决定响应时机，无需外部几何模块。为增强跨帧对应，引入 StreamLink 在视觉编码器早期进行时序建模并链接历史帧。实验显示 Uspace-4B 在 Co3Dv2 位姿上匹配 CUT3R，在 KITTI 视频深度上超越 CUT3R，VSI-Bench 达 74.2，Stream3D-Bench 回答时机准确率 96.1%，单 GPU 每帧约 33 ms，表明 3D 重建与空间推理可由单一 MLLM 完成。",
+      "highlights_zh": [
+        "单一原生 MLLM 同时完成流式空间推理与在线 3D 重建，不依赖独立几何模块。",
+        "StreamLink 在视觉编码器早期引入时序链接，提升跨帧对应与在线几何估计。",
+        "Uspace-4B 在重建与空间推理基准上表现突出，并实现约 33 ms/帧的流式处理。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41456",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "MLLM",
+        "3D重建",
+        "空间推理",
+        "流式视频",
+        "多模态"
+      ],
+      "score": 89,
+      "published_at": "2026-12-25T02:59:56+08:00"
+    },
+    {
+      "id": "arxiv-eb7317ff4b39",
+      "title_en": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "summary_zh": "PixRenderer 是一种 5B 参数、无需 3D VAE 的流式生成式参考渲染器，通过随机改变参考颜色来学习几何结构并复用编码结构，同时允许用户设定参考遵循强度；输出端使用特征耦合流式解码器将冻结主干内部特征直接映射为像素并跨时间融合以保持运动平滑。在整体质量与带 3D VAE 的同构模型相当的情况下，它在单 GPU 上速度提升 2 倍、峰值显存降低近一半、响应快 2.3 倍，并在双工作站 GPU 上达到 25.65 FPS 实时运行。该方法在通用渲染、长时程推演和几何冲突控制上优于同类规模流式渲染器，表明速度不必以质量或可控性为代价。",
+      "highlights_zh": [
+        "无需 3D VAE 的输入结构条件与特征耦合流式解码，兼顾实时性与参考可控性。",
+        "单 GPU 速度提升 2 倍、峰值显存降低近一半、响应快 2.3 倍，双 GPU 达 25.65 FPS。",
+        "在通用渲染、长时程推演和几何冲突控制上优于同类规模流式渲染器。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41443",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "generative rendering",
+        "streaming rendering",
+        "VAE-free",
+        "real-time inference",
+        "computer vision"
+      ],
+      "score": 89,
+      "published_at": "2026-12-25T02:59:08+08:00"
+    },
+    {
+      "id": "arxiv-f6477ccc7d4b",
+      "title_en": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+      "summary_zh": "DaCapo 提出一种端到端、无需掩码与姿态骨架的视频角色替换框架，通过稀疏锚定与流式合成，在单个 DiT 上以统一 IC-LoRA 实现参考引导的身份锚定与源引导的时序传播，从而把短视频片段上的训练扩展到分钟级长视频替换。方法结合反向配对真实监督、历史腐蚀与周期性锚点刷新缓解曝光偏差，并以四步 DMD、阶段对齐历史条件与波前调度实现流水线填满后每轮并发前向输出一个视频块，达到 768p 实时生成。该工作为长时程、实时视频角色替换提供了可行的统一方案。",
+      "highlights_zh": [
+        "用稀疏锚定加流式合成替代昂贵的双向注意力，将 5–10 秒短片段训练扩展到分钟级长视频。",
+        "在单个 DiT 上以统一 IC-LoRA 配合任务特定的 3D RoPE 布局，无需掩码或姿态骨架即可同时完成身份编辑与背景保留。",
+        "四步 DMD、阶段对齐历史条件与波前调度相结合，实现 768p 实时逐块生成。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41409",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "video character replacement",
+        "diffusion transformer",
+        "IC-LoRA",
+        "streaming synthesis",
+        "real-time video generation"
+      ],
+      "score": 88,
+      "published_at": "2026-12-25T02:44:24+08:00"
+    },
+    {
+      "id": "arxiv-626589dcbc34",
+      "title_en": "Allo3DLM: Video-Free Motion Captioning in the Context of Environment",
+      "summary_zh": "该研究提出“环境感知动作描述”任务：在预先扫描的静态三维环境中，仅利用人体运动数据与静态环境点云（推理阶段不使用第一视角视频）来回答关于用户动作与交互的问题。方法 Allo3DLM 通过运动—环境编码器建模动作与周围环境的时空与语义耦合，并采用基于裁判模型的直接偏好优化，配合“有依据支撑的成对样本选择”（优先选取其中论断能被其他采样描述支持的样本）来提升描述准确性、抑制幻觉。实验显示，在无视频输入的情况下，其表现与视频方法相当或更优，在 BERT-F1 上最高提升 5.9%、CIDEr 提升 5.3%，LLM 裁判评分最高，人工评估评分较对比基线提升 4.8%。",
+      "highlights_zh": [
+        "提出环境感知动作描述新任务，把动作放到三维环境语境中理解，可区分“抬手臂”与“打开柜子”这类语义差异。",
+        "推理阶段无需第一视角视频，仅用运动数据加静态点云，即可达到甚至超过基于视频基线的效果（BERT-F1 +5.9%、CIDEr +5.3%）。",
+        "引入基于裁判的 DPO 与论断支撑式样本配对策略，有效减少描述幻觉，人工评估评分提升 4.8%。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41351",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "动作描述生成",
+        "3D点云",
+        "运动理解",
+        "DPO",
+        "可穿戴助手"
+      ],
+      "score": 85,
+      "published_at": "2026-12-25T02:05:32+08:00"
+    },
+    {
+      "id": "github-27e05cdee25a",
+      "title_en": "growingdatafoundation/awesome-agriculture",
+      "summary_zh": "该仓库是一个面向农业、耕作与园艺领域的开源技术资源汇总清单，集中收录相关工具、项目与资料。其价值在于帮助科研人员和开发者快速检索农业开源生态中的可用资源，降低信息搜集成本。",
+      "highlights_zh": [
+        "汇总农业、耕作与园艺相关的开源技术资源",
+        "适合作为农业科技项目调研与工具选型的入口",
+        "以 awesome-list 形式组织，便于社区持续补充和维护"
+      ],
+      "url": "https://github.com/growingdatafoundation/awesome-agriculture",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "agriculture",
+        "open-source",
+        "awesome-list",
+        "farming",
+        "gardening"
+      ],
+      "score": 82,
+      "published_at": "2026-12-24T10:23:27+08:00"
+    },
+    {
+      "id": "arxiv-b514763b8710",
+      "title_en": "WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity",
+      "summary_zh": "WorldGPT 是一个基于几何约束的视频合成框架，并配套构建了包含超过 2.4 万个样本的数据集，用于学习和评估文本保持、手部保持与场景重访时的外观一致性。方法通过区域感知的流匹配监督强化小尺度关键结构，并利用几何寻址的外观记忆与有效性过滤，在无需从生成图像重新估计几何的情况下复用历史外观。相比原始 Wan 控制模型，手部关键点 PCK 和文本精确匹配准确率分别提升 21.27 和 10.35 个百分点，静态与动态场景的跨片段 RGB 平均绝对误差分别降低 64.9% 和 62.0%。",
+      "highlights_zh": [
+        "提出几何约束的视频合成框架 WorldGPT，支持场景程序驱动的可控视频生成与局部文本、物体编辑。",
+        "构建超过 2.4 万样本的数据集，覆盖文本保持、手部保持和重访外观一致性，并提供区域标注与对齐轨迹。",
+        "区域感知流匹配监督和几何寻址外观记忆显著提升结构保真与跨片段一致性，同时保持较低误差。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41293",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "视频合成",
+        "几何约束",
+        "外观一致性",
+        "流匹配",
+        "数据集"
+      ],
+      "score": 89,
+      "published_at": "2026-12-25T01:28:07+08:00"
+    },
+    {
+      "id": "github-963870e50644",
+      "title_en": "AtsushiSakai/PythonRobotics",
+      "summary_zh": "PythonRobotics 是 AtsushiSakai 维护的开源项目，汇集了机器人学常用算法的 Python 示例代码，并配有系统化的教材式讲解。内容覆盖定位与建图、路径规划、轨迹跟踪、自动驾驶与自主导航等方向，代码配有动画可视化演示。该仓库适合作为机器人算法学习、教学与快速原型验证的参考资源。",
+      "highlights_zh": [
+        "提供定位、SLAM、路径规划、轨迹跟踪等机器人核心算法的可运行 Python 实现。",
+        "配套动画演示与教材式说明，便于直观理解算法原理。",
+        "持续更新、社区活跃，适合教学与科研原型快速复用。"
+      ],
+      "url": "https://github.com/AtsushiSakai/PythonRobotics",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "robotics",
+        "path-planning",
+        "autonomous-navigation",
+        "python",
+        "education"
+      ],
+      "score": 87,
+      "published_at": "2026-12-22T04:02:15+08:00"
+    },
+    {
+      "id": "github-5f39471fdc3f",
+      "title_en": "geezacoleman/OpenWeedLocator",
+      "summary_zh": "该项目是一款面向作物行内与休耕地场景的开源、低成本图像杂草检测装置。它提供可自行搭建和二次开发的软硬件方案，便于科研人员与农业生产者以较低成本部署精准除草技术。对开源农业机器人、田间计算机视觉和杂草智能识别研究具有参考价值。",
+      "highlights_zh": [
+        "开源低成本，适用于作物行内和休耕地两类场景",
+        "基于图像进行杂草检测，便于集成到精准除草流程",
+        "支持DIY搭建与二次开发，利于科研复现和农业推广"
+      ],
+      "url": "https://github.com/geezacoleman/OpenWeedLocator",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "agriculture",
+        "weed detection",
+        "open-source hardware",
+        "computer vision",
+        "DIY"
+      ],
+      "score": 83,
+      "published_at": "2026-12-23T22:42:09+08:00"
+    },
+    {
+      "id": "github-5d77f77386ad",
+      "title_en": "RemiFM/USB-LiDAR-VL53L9",
+      "summary_zh": "该项目提供一个基于 VL53L9 飞行时间传感器（dToF 3D LiDAR）和六轴 IMU 的 USB 外设硬件设计，并开源了相关原理图与 PCB 文件。其价值在于为 3D 深度感知与惯性测量融合提供可复现的低成本硬件参考，便于科研与工程原型开发。",
+      "highlights_zh": [
+        "集成 VL53L9 dToF 3D LiDAR 与六轴 IMU，支持深度与姿态数据采集",
+        "提供 KiCad 硬件设计文件，便于复现和二次开发",
+        "采用 USB 外设形态，适合快速接入主机进行原型验证"
+      ],
+      "url": "https://github.com/RemiFM/USB-LiDAR-VL53L9",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "kicad",
+        "lidar",
+        "vl53l9",
+        "vl53l9cx",
+        "usb"
+      ],
+      "score": 80,
+      "published_at": "2026-12-22T08:11:16+08:00"
+    },
+    {
+      "id": "github-8a20a8660b7e",
+      "title_en": "farmOS/farmOS",
+      "summary_zh": "farmOS 是一个基于 Web 的农场记录与管理开源应用，早期构建于 Drupal 内容管理系统之上，用于登记地块、作物、农事操作、投入品与农机设备等生产数据。项目以开源方式在 GitHub 发布，允许研究者与从业者自由获取、部署和二次开发，为农场数字化管理与农业数据长期积累提供可复用的工具基础。",
+      "highlights_zh": [
+        "面向农场的开源记录系统，覆盖地块、作物、农事操作与设备等核心信息",
+        "基于 Web 访问，便于多用户协作与数据集中管理",
+        "代码公开于 GitHub，适合农业信息化研究进行定制与扩展"
+      ],
+      "url": "https://github.com/farmOS/farmOS",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "agriculture",
+        "farm management",
+        "open source",
+        "Drupal",
+        "farm data"
+      ],
+      "score": 78,
+      "published_at": "2026-12-20T04:40:43+08:00"
+    },
+    {
+      "id": "github-eec99f5171c8",
+      "title_en": "szenergy/awesome-lidar",
+      "summary_zh": "这是一个汇总激光雷达相关资源的开源 Awesome 列表，涵盖激光雷达厂商、数据集、点云处理算法、点云框架与仿真器。该列表便于研究者快速定位点云感知与自动驾驶领域的关键工具和数据来源，具有较高的检索与参考价值。",
+      "highlights_zh": [
+        "汇总激光雷达厂商、数据集、算法、框架和仿真器等多类资源",
+        "适合作为点云处理与自动驾驶感知研究的入口型参考资料",
+        "以社区维护的开源清单形式呈现，便于持续更新与扩展"
+      ],
+      "url": "https://github.com/szenergy/awesome-lidar",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "3d-lidar",
+        "autonomous-driving",
+        "awesome-list",
+        "point-cloud",
+        "lidar"
+      ],
+      "score": 82,
+      "published_at": "2026-12-21T18:52:05+08:00"
+    },
+    {
+      "id": "github-f2de2a677896",
+      "title_en": "microsoft/farmvibes-ai",
+      "summary_zh": "微软开源项目 FarmVibes.AI，提供面向农业与可持续发展的多模态地理空间机器学习模型。该资源聚焦多模态地理空间数据分析，可供农业遥感、地理空间分析与可持续农业相关研究参考和复用。",
+      "highlights_zh": [
+        "提供面向农业与可持续发展的多模态地理空间机器学习模型",
+        "适用于农业遥感与地理空间分析等研究场景",
+        "以开源形式在 GitHub 发布，便于科研人员获取和复用"
+      ],
+      "url": "https://github.com/microsoft/farmvibes-ai",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "agriculture",
+        "ai",
+        "geospatial",
+        "multi-modal",
+        "opensource"
+      ],
+      "score": 83,
+      "published_at": "2026-12-22T11:25:00+08:00"
+    },
+    {
+      "id": "arxiv-a1dc2c53a8d4",
+      "title_en": "Differentiable Predictive Control for Greenhouse Climate: A Comparison with Nonlinear MPC",
+      "summary_zh": "该研究首次将可微分预测控制（DPC）用于温室气候控制：离线通过可微神经网络模型反向传播经济闭环成本来训练显式神经策略，在线仅需一次策略评估（0.35 毫秒，而 MPC 为 0.4 秒）。在生菜栽培闭环仿真中，直接用学习模型训练的策略会把湿度约束推到模型所见的边界，导致在真实植株上成本为精确模型 MPC 的 2-3 倍；将训练湿度上限收紧两倍单步模型误差并限制训练回合长度不超过 MPC 时域后，成本降低 42-59%，模型-植株差距缩小至 1-5%。在七个未见天气年份上，该策略作物产量与 MPC 相差 1% 以内，但湿度违规增加。",
+      "highlights_zh": [
+        "首次将可微分预测控制用于温室气候调节，用神经 ODE 模型离线训练显式策略，在线推理仅 0.35 毫秒。",
+        "直接优化学习模型会使策略逼近湿度约束边界，识别误差转化为实际约束违规，导致真实植株成本升至精确 MPC 的 2-3 倍。",
+        "同时收紧湿度约束（两倍单步模型误差）并缩短训练回合可降本 42-59%，将模型-植株差距压到 1-5%。"
+      ],
+      "url": "https://arxiv.org/abs/2612.39260",
+      "source": "arXiv eess.SY",
+      "channel": "smart_agri",
+      "tags": [
+        "greenhouse climate control",
+        "differentiable predictive control",
+        "nonlinear MPC",
+        "neural ODE",
+        "learned model robustness"
+      ],
+      "score": 77,
+      "published_at": "2026-12-23T22:56:46+08:00"
+    },
+    {
+      "id": "arxiv-2ecc7a01deed",
+      "title_en": "Neural ODE-Based Economic Model Predictive Control for Greenhouse Climate Optimization",
+      "summary_zh": "该研究用神经常微分方程替代温室气候经济非线性模型预测控制中的物理预测模型，并用潜变量神经常微分方程进行天气预报，同时通过可微控制器离线反向传播闭环成本来调节约束回退量。在未参与训练的40天天气时段测试中，无噪声时神经ODE NMPC的经济利润指标与精确模型NMPC相当，但加权目标值高37-74%，主要源于湿度约束违反；调参后目标值降低11-15%。在标准传感器噪声下，调参后的神经ODE NMPC目标值仅比无噪声时增加2-4%，优于精确模型的10-15%，但精确模型在各噪声水平和预报下仍保持更低目标值；学习型天气预报可挽回持续性预报相对完美预报所致的68-84%目标值增幅。",
+      "highlights_zh": [
+        "用神经ODE代理模型替代物理模型，并通过可微闭环优化离线调节约束回退量。",
+        "无噪声时经济利润与精确模型相当，但湿度预测误差导致约束满足性较差。",
+        "调参后的神经ODE NMPC在测量噪声下性能退化更小，但精确模型总体目标值仍更低。"
+      ],
+      "url": "https://arxiv.org/abs/2612.39285",
+      "source": "arXiv eess.SY",
+      "channel": "smart_agri",
+      "tags": [
+        "eess.SY",
+        "neural ODE",
+        "greenhouse climate control",
+        "economic NMPC",
+        "smart agriculture"
+      ],
+      "score": 78,
+      "published_at": "2026-12-23T23:05:31+08:00"
+    },
+    {
+      "id": "rss-61e5c33aa102",
+      "title_en": "Steam treatment kills weed seeds up to 14 inches deep",
+      "summary_zh": "High Degree Machinery 开发了一套向土壤注入蒸汽的系统，可杀死深度达14英寸的杂草种子以及危害作物的病原体。该系统于12月在有机种植者峰会上进行了技术展示，为有机农业中的非化学除草与土壤消毒提供了可工程化的方案。",
+      "highlights_zh": [
+        "蒸汽注入可处理深度达14英寸的土壤，兼顾杀灭杂草种子与作物病原体",
+        "技术已在有机种植者峰会上公开展示，面向有机农业的物理防控需求"
+      ],
+      "url": "https://www.farmprogress.com/technology/steam-treatment-kills-weed-seeds-up-to-14-inches",
+      "source": "Farm Progress",
+      "channel": "agri_tech",
+      "tags": [
+        "蒸汽除草",
+        "土壤消毒",
+        "有机农业",
+        "杂草种子",
+        "农业装备"
+      ],
+      "score": 71,
+      "published_at": "2026-12-26T06:30:19+08:00"
+    },
+    {
+      "id": "github-ef9db07dde72",
+      "title_en": "morluto/rea",
+      "summary_zh": "GitHub 项目 morluto/rea 提供名为 REA 的命令行工具，用于对应用行为乃至原生二进制文件进行逆向分析，并提供可复用的 agent skills。该项目面向自动化逆向工程场景，可与 Claude Code 等编程智能体集成，并与 Discord 社区提供支持。其价值在于把逆向分析流程标准化、智能体化，降低安全研究与二进制分析的门槛。",
+      "highlights_zh": [
+        "提供 CLI 形式的逆向工程工具，可从应用行为分析深入到原生二进制层面。",
+        "内置 agent skills，能与 Claude Code 等编程智能体配合，实现自动化逆向分析工作流。",
+        "适用于安全研究与二进制分析场景，包括 Android 应用与原生二进制文件。"
+      ],
+      "url": "https://github.com/morluto/rea",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "reverse-engineering",
+        "agent-skills",
+        "claude-code",
+        "cli",
+        "binary-analysis"
+      ],
+      "score": 71,
+      "published_at": "2026-12-26T06:30:16+08:00"
+    },
+    {
+      "id": "github-a4f4d2c27875",
+      "title_en": "openclaw/openclaw",
+      "summary_zh": "openclaw 是一个开源项目，宣称其 AI 能在任意操作系统与平台上执行实际操作，而不仅限于对话。该仓库以“龙虾之道”为标语，定位为跨平台的通用执行型助手。由于摘要信息有限，具体功能与技术细节需查阅项目源码与文档进一步评估。",
+      "highlights_zh": [
+        "定位为“真正能动手做事”的跨平台 AI 助手",
+        "宣称兼容任意操作系统与平台",
+        "开源仓库，需进一步查看源码了解实现细节"
+      ],
+      "url": "https://github.com/openclaw/openclaw",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "ai",
+        "assistant",
+        "openclaw",
+        "cross-platform",
+        "agent"
+      ],
+      "score": 68,
+      "published_at": "2026-12-26T06:29:38+08:00"
+    },
+    {
+      "id": "arxiv-7412817093e5",
+      "title_en": "Electromagnetic Sensing of Soil Moisture and Salinity for Precision Agriculture: A Review of Principles, Models, Sensors, and Future Directions",
+      "summary_zh": "该综述聚焦精准农业中的土壤水分与盐分原位电磁测量，系统介绍土壤电学性质、频域与光谱分析、基于介电常数和电导率的反演模型，并比较其精度、适用性、校准需求与局限。文章还讨论温度对测量和模型性能的影响，总结原位传感器架构与测量技术，并展望多参数、可现场部署的土壤传感系统发展方向。",
+      "highlights_zh": [
+        "系统梳理基于介电常数与电导率的土壤水分和盐分反演模型及其校准要求与适用边界。",
+        "强调温度对介电常数、电导率及模型性能的影响，需纳入校准与修正。",
+        "总结原位电磁传感器架构与测量技术，指出多参数、现场部署土壤传感的挑战与方向。"
+      ],
+      "url": "https://arxiv.org/abs/2612.38253",
+      "source": "arXiv eess.SP",
+      "channel": "smart_agri",
+      "tags": [
+        "精准农业",
+        "土壤水分",
+        "土壤盐分",
+        "介电常数",
+        "电磁传感"
+      ],
+      "score": 78,
+      "published_at": "2026-12-23T11:37:24+08:00"
+    },
+    {
+      "id": "github-da3197c7f2fc",
+      "title_en": "obra/superpowers",
+      "summary_zh": "obra/superpowers 是一个面向智能体技能与软件开发方法论的框架，强调可落地的 agentic 工作流。该项目将技能组织与软件开发生命周期相结合，适用于 AI 辅助编程、头脑风暴与工程实践探索，为研究者和开发者提供可复用的流程参考。",
+      "highlights_zh": [
+        "提供可落地的智能体技能框架与软件开发方法论",
+        "覆盖头脑风暴、编码与软件开发生命周期等环节",
+        "适合作为 AI 辅助软件工程实践的开源参考"
+      ],
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "sdlc",
+        "opensource"
+      ],
+      "score": 71,
+      "published_at": "2026-12-26T05:18:50+08:00"
+    },
+    {
+      "id": "github-c80311475bba",
+      "title_en": "NousResearch/hermes-agent",
+      "summary_zh": "这是 Nous Research 在 GitHub 发布的开源智能体项目 hermes-agent，定位为可随用户持续成长的 AI 智能体。该仓库为关注智能体架构、开源实现与 AI 应用实践的读者提供了参考入口。",
+      "highlights_zh": [
+        "Nous Research 开源智能体项目，强调可随使用持续成长",
+        "面向 AI Agent 方向，适合关注开源智能体实现的读者",
+        "具体能力、架构与使用方法需进一步查看仓库文档与代码"
+      ],
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "ai-agent",
+        "opensource",
+        "Nous Research",
+        "GitHub",
+        "智能体"
+      ],
+      "score": 74,
+      "published_at": "2026-12-26T06:27:33+08:00"
+    },
+    {
+      "id": "github-0829667f02b2",
+      "title_en": "ollama/ollama",
+      "summary_zh": "GitHub 上的 ollama/ollama 项目提供让用户在本地快速部署和运行多种大模型的工具，官方说明覆盖 Inkling、Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等模型。该项目降低了本地推理与模型实验的门槛，适合科研人员开展离线评测与原型开发。",
+      "highlights_zh": [
+        "一条命令即可在本地拉取并运行 DeepSeek、Qwen、GLM、Gemma 等多种主流开源模型",
+        "支持离线部署与本地推理，便于隐私敏感场景和可复现实验",
+        "覆盖模型范围广，可作为多模型对比评测的统一入口"
+      ],
+      "url": "https://github.com/ollama/ollama",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "deepseek",
+        "gemma",
+        "glm",
+        "golang",
+        "ollama"
+      ],
+      "score": 71,
+      "published_at": "2026-12-26T06:18:49+08:00"
+    },
+    {
+      "id": "github-fabab61cc8aa",
+      "title_en": "langgenius/dify",
+      "summary_zh": "Dify 是一个开源平台，可在统一协作工作区中构建 Agentic 工作流与 RAG 流水线，并提供丰富的 AI 模型和工具支持。它支持云端、VPC 或自托管部署，使团队无需重搭技术栈即可从原型走向生产。该工具对需要快速搭建和部署 LLM 应用的科研与工程团队有较高参考价值。",
+      "highlights_zh": [
+        "一体化工作区支持 Agentic 工作流与 RAG 流水线搭建",
+        "兼容多种 AI 模型与工具，降低集成成本",
+        "支持云、VPC 与自托管部署，便于原型到生产的平滑过渡"
+      ],
+      "url": "https://github.com/langgenius/dify",
+      "source": "GitHub",
+      "channel": "opensource",
+      "tags": [
+        "agent",
+        "agentic-workflow",
+        "RAG",
+        "LLM应用",
+        "开源"
+      ],
+      "score": 77,
+      "published_at": "2026-12-26T00:46:39+08:00"
+    },
+    {
+      "id": "arxiv-0e368ac4bc34",
+      "title_en": "GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents",
+      "summary_zh": "GroundedRUA 面向长时程移动操作机器人，在不训练策略、不使用特权状态或持久世界模型的前提下，利用仅来自车载观测与局部机器人状态的轻量确定性物理计算，为冻结的基础模型提供可行性校验、偏差诊断与进度连续性保障。在 BEHAVIOR-1K 全部 100 个任务的 300 个回合中，该方法取得 70.7% 成功率与 0.809 平均进度分，第二次独立 rollout 达到 78.0% Pass@2 和 0.872 平均进度，较此前通用机器人使用智能体在相同推理投入下高出 21.0 个百分点。消融实验表明，移除动作级物理接地与进度连续性会使 20 任务完成率从 75.0% 降至 30.0%，并显著增加机械臂停滞与导航停滞，且该框架可直接迁移至轮式双臂实体机器人。",
+      "highlights_zh": [
+        "以局部、确定性的物理计算为冻结基础模型提供闭环物理接地，无需策略训练和特权状态。",
+        "在 BEHAVIOR-1K 上达到 70.7% 成功率和 0.809 平均进度分，匹配推理投入下优于此前通用智能体 21.0 个百分点。",
+        "消融显示动作级接地与进度连续性对长时程任务至关重要，且方法可迁移到真实轮式双臂机器人。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41331",
+      "source": "arXiv cs.RO",
+      "channel": "embodied",
+      "tags": [
+        "cs.RO",
+        "long-horizon manipulation",
+        "physical grounding",
+        "robot-use agents",
+        "embodied AI"
+      ],
+      "score": 79,
+      "published_at": "2026-12-25T01:53:41+08:00"
+    },
+    {
+      "id": "arxiv-c1065b3fae5d",
+      "title_en": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+      "summary_zh": "该工作提出 ProDigi，一种面向双臂灵巧操作的智能体策略，可基于相机图像和关节测量规划 Proception 1 机器人全部 57 个关节的每秒运动，并通过视觉反馈观察结果。作者还构建了 RoboLab-Dex 仿真基准，将 Proception 1 置于 RoboLab-120 的 120 项任务中；ProDigi 解决 91.7% 的任务，经评分修正后达 94.2%，高于原基准最佳已发表结果 89.2%。消融实验表明预备阶段和可动腰部贡献最大，且更强模型比增加推理更有效；实体机器人上五类任务共 15 次试验零样本成功 12 次。",
+      "highlights_zh": [
+        "提出面向双臂灵巧操作的智能体策略 ProDigi，可同时规划手臂、手部和躯干共 57 个关节。",
+        "在 RoboLab-Dex 的 120 项任务中达到 91.7%，评分修正后 94.2%，优于原 RoboLab-120 最佳结果 89.2%。",
+        "实体机器人零样本完成 12/15 次试验，涵盖垃圾分类和叠碗等任务。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41434",
+      "source": "arXiv cs.RO",
+      "channel": "embodied",
+      "tags": [
+        "机器人操作",
+        "灵巧手",
+        "具身智能",
+        "智能体策略",
+        "仿真基准"
+      ],
+      "score": 80,
+      "published_at": "2026-12-25T02:57:01+08:00"
+    },
+    {
+      "id": "arxiv-759bc4452429",
+      "title_en": "Motion World Models for Robot Control",
+      "summary_zh": "本文提出运动世界模型（MWMs），一种面向语言条件机器人控制的框架：仅以 RGB 视觉为条件，联合预测未来 RGB 帧、稠密像素运动与相对深度。该方法将预训练图像-文本到视频扩散模型适配为 Motion Dreamer，并通过 Transformer Action Expert 将内部特征一次性映射为机器人动作块。在多个机器人学习基准上，MWMs 的任务成功率优于仅 RGB 世界模型等强基线，且联合运动与深度预测还能提升预测 RGB 帧质量，并已开源代码与模型。",
+      "highlights_zh": [
+        "联合预测未来 RGB、像素运动与相对深度，为机器人控制提供比纯 RGB 更丰富的场景变化线索。",
+        "利用预训练视频扩散模型并采用视图平铺与联合训练，可在有限数据和适度微调下完成适配。",
+        "在多个机器人学习基准上取得高于强基线的任务成功率，并开源代码与模型。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41448",
+      "source": "arXiv cs.RO",
+      "channel": "embodied",
+      "tags": [
+        "机器人控制",
+        "世界模型",
+        "扩散模型",
+        "运动与深度预测",
+        "具身智能"
+      ],
+      "score": 79,
+      "published_at": "2026-12-25T02:59:23+08:00"
+    },
+    {
+      "id": "arxiv-b18a926d74e5",
+      "title_en": "One-shot contact-rich manipulation via keypoint-anchored retargeting",
+      "summary_zh": "提出一种面向接触丰富操作的一次性重定向方法，无需训练：由视觉语言模型回答少量多选题（主要是确定物体轴向端点），再结合分割掩码与深度图构建四个关键点并闭式求解六自由度位姿，随后用有界配准细化并用导纳控制吸收残余接触误差。五任务仿真基准中，离散答案正确时成功率为81%，由Qwen3-VL-32B作答时为68%，显著高于标记基线45%和约束编写基线23%；但在另一模型族上对标记基线的优势消失，表明性能也取决于模型本身。物理UR3机械臂五任务50次 rollout 完成34次，且约60次离线查询即可在部署前区分模型，适合短批次产线的一次性机器人编程。",
+      "highlights_zh": [
+        "无需训练或大规模数据，仅用一次演示即可完成接触丰富操作重定向",
+        "将视觉歧义交给视觉语言模型离散问答，位姿则由关键点与几何闭式求解，并用导纳控制处理接触残差",
+        "仿真中优于标记与约束编写基线，实机UR3完成34/50次，并可通过离线查询预检部署可靠性"
+      ],
+      "url": "https://arxiv.org/abs/2612.41192",
+      "source": "arXiv cs.RO",
+      "channel": "embodied",
+      "tags": [
+        "cs.RO",
+        "cs.CV",
+        "one-shot imitation",
+        "contact-rich manipulation",
+        "VLM"
+      ],
+      "score": 78,
+      "published_at": "2026-12-25T00:08:16+08:00"
+    },
+    {
+      "id": "arxiv-a49782d5f5cf",
+      "title_en": "AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation",
+      "summary_zh": "论文提出 AWKN-Mark，这是首个针对 EngineAI T800 Pro 全身移动操作（loco-manipulation）的诊断型仿真基准，包含 18 个任务、62 个评分阶段和 1,800 条遥操作演示。该基准可在机器人达到阶段完成条件时自动进入下一指令，从而实现细粒度阶段评估；在 4,320 次仿真试验中，阶段得分能在整体任务成功率相同的情况下揭示六种方法进展程度上的差异，并暴露抓取调整与物体放置对初始条件偏移更敏感。经真实世界测量校准后，零样本实到仿评估保持了 Awaken-HI 与 GR00T N1.7 在四项任务上的真实排名，且 Awaken-HI 的仿真得分与真实得分相差不超过 10 个百分点，表明该基准可用于大规模评估人形机器人移动操作能力并筛选可部署策略。",
+      "highlights_zh": [
+        "首个面向 EngineAI T800 Pro 的全身移动操作诊断型仿真基准，含 18 个任务、62 个评分阶段和 1,800 条遥操作演示。",
+        "在 61 组两两比较中有 48 组整体成功率相同，但阶段得分能揭示方法在任务进展上的差异，并可定位抓取调整与物体放置等薄弱技能。",
+        "经真实世界校准的零样本实到仿评估能保持 Awaken-HI 与 GR00T N1.7 的真实排名，且 Awaken-HI 各任务仿真得分与真实得分差距在 10 个百分点以内。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41209",
+      "source": "arXiv cs.RO",
+      "channel": "embodied",
+      "tags": [
+        "cs.RO",
+        "cs.AI",
+        "humanoid",
+        "loco-manipulation",
+        "benchmark"
+      ],
+      "score": 78,
+      "published_at": "2026-12-25T00:24:52+08:00"
+    },
+    {
+      "id": "arxiv-03183dcdb8f5",
+      "title_en": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+      "summary_zh": "该研究提出 PPATO（策略先验锚定的轨迹优化），在全身人-物交互动作重定向的优化回路中引入通用运动跟踪策略作为先验，缩小有效搜索空间，使求解器能专注处理物体交互而非维持平衡与修正姿态。在 OMOMO 数据集上，重定向动作成功率达 87.2%，物体跟踪误差较最强基线减半，且每轮采样量减半带来约 1.4 倍加速。基于这些高质量动作训练的多片段搬运箱体策略在仿真中达到 89.1% 成功率，表明该方法可作为可扩展的物理一致全身交互数据来源。",
+      "highlights_zh": [
+        "引入运动跟踪策略作为优化先验，缩小搜索空间，让轨迹优化聚焦物体交互而非平衡与姿态修正。",
+        "OMOMO 上重定向成功率 87.2%，物体跟踪误差较最强基线下降一半，迭代采样量减半使速度提升约 1.4 倍。",
+        "用重定向动作训练的多片段箱体搬运策略仿真成功率 89.1%，为通用人形移动操作策略提供可扩展数据源。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41247",
+      "source": "arXiv cs.RO",
+      "channel": "embodied",
+      "tags": [
+        "人形机器人",
+        "轨迹优化",
+        "人-物交互",
+        "运动重定向",
+        "loco-manipulation"
+      ],
+      "score": 78,
+      "published_at": "2026-12-25T00:51:32+08:00"
+    },
+    {
+      "id": "arxiv-19434f3e0ab5",
+      "title_en": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations",
+      "summary_zh": "该工作提出 YanLing，将语言请求与人类演示转化为全身人形机器人技能，并以机器人同运动表面之间的接触表示每次交互。接触表征用于灵巧重定向、让单次演示适配多种方案与布局，并为物体条件控制提供目标。实验显示其在 GRAB 的 47 类物体上完成 84.5% 的桌面重放，400 个布局请求生成 325 个通过独立自由底座重放的电机演示，并在 Unitree G1 实机上完成开冰箱、取罐与丢纸等协调动作。",
+      "highlights_zh": [
+        "以接触为中心统一语言指令、人类演示与全身人形技能学习，支持单次演示多方案与多布局复用。",
+        "在 GRAB 桌面重放中成功率达 84.5%，布局请求生成有效电机演示的产量为直接指令迁移的 6.5 倍。",
+        "在 Unitree G1 实机上验证伸手、抓取与迈步的协调执行，并展示对象反馈对容错控制的关键作用。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41243",
+      "source": "arXiv cs.RO",
+      "channel": "embodied",
+      "tags": [
+        "cs.RO",
+        "人形机器人",
+        "接触中心表征",
+        "技能学习",
+        "语言与演示"
+      ],
+      "score": 79,
+      "published_at": "2026-12-25T00:47:01+08:00"
+    },
+    {
+      "id": "arxiv-e251ce1e05ee",
+      "title_en": "PointCRO: Class-Competition Relative Optimization for Point Cloud Segmentation",
+      "summary_zh": "该文提出 PointCRO，一种面向点云分割的预测状态感知微调框架，通过显式建模逐点类别竞争来改进分割。其方法结合类别分组相对优化（CGRO）的奖励式输出调节与奖励引导的特征级 KL 正则化（RFKL），将奖励偏好传递到成对特征关系。多基准实验显示分割性能稳定提升，并更好平衡纠错与保持正确预测。",
+      "highlights_zh": [
+        "指出现有正则化目标提升并不稳定转化为分割精度提升，转而直接建模逐点类别竞争。",
+        "CGRO 用竞争感知相对奖励重平衡真实类别、最具竞争力错误类别与其余类别，RFKL 将偏好迁移到特征关系。",
+        "多基准实验验证分割性能一致改进，并改善错误修正与正确预测保持之间的平衡。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41213",
+      "source": "arXiv cs.CV",
+      "channel": "cv",
+      "tags": [
+        "点云分割",
+        "类别竞争",
+        "奖励优化",
+        "特征正则化",
+        "cs.CV"
+      ],
+      "score": 74,
+      "published_at": "2026-12-25T00:26:31+08:00"
+    },
+    {
+      "id": "arxiv-fadba2382180",
+      "title_en": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "summary_zh": "该工作提出 RUA-R1，一种基于 Qwen3.8-27B、仅通过在线强化学习训练的通用机器人操作智能体，训练覆盖 7 个模拟器、5 种物理引擎、10 种机器人形态共 13,890 个场景。为此作者构建了支持跨形态探索的 RUA-Harness、平衡异步采样的 RUA-Infra，以及解耦异步分组策略优化 DAGPO 与渐进前沿课程。核心发现是模拟器多样性会改变物理泛化随经验扩展的方式：在固定更新预算下增加模拟器可提升样本效率与迁移，而更广泛的覆盖配合前沿采样能持续改善对未见扰动、模拟器与形态的泛化。RUA-R1 在 LIBERO 等基准上平均成功率达 80.0%，并零样本迁移至四个真实单臂/双臂平台，配对试验中与 GPT-6 Astra 持平且端到端最高加速 3.1 倍。",
+      "highlights_zh": [
+        "仅用在线强化学习、无需教师示教，跨 7 个模拟器与 10 种机器人形态训练通用操作智能体。",
+        "提出 DAGPO 与前沿采样课程，缓解 20 倍回合时长偏斜下的异步训练难题，并揭示模拟器多样性对泛化的关键作用。",
+        "LIBERO 上 89.0%、零样本 LIBERO-PRO 88.3%，平均成功率 80.0%（较基线提升 60.1 个百分点），并保持通用多模态、数学与编程能力。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41437",
+      "source": "arXiv cs.RO",
+      "channel": "ai",
+      "tags": [
+        "cs.RO",
+        "cs.AI",
+        "reinforcement learning",
+        "robot manipulation",
+        "sim-to-real"
+      ],
+      "score": 70,
+      "published_at": "2026-12-25T02:58:11+08:00"
+    },
+    {
+      "id": "arxiv-9b66691a27e0",
+      "title_en": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+      "summary_zh": "Ramulus 是一个面向长期科研的多智能体系统，它用普通程序维护的“主张树”保存每条研究线索，使研究能够跨智能体、跨阶段持续进行。该系统确定了平面 Delaunay 三角剖分最坏伸缩因子的精确值为 1.5934986…，解决了近四十年未决的问题，并给出两种独立证明；其数值步骤经区间算术验证。它还能从一段主题描述自动提出研究问题、评估影响与可行性，并完成关于稠密检索索引不可检索内容的完整研究。",
+      "highlights_zh": [
+        "用主张树维持跨会话、跨智能体的持续研究，缓解单智能体长程判断退化与工作随会话终止的问题。",
+        "解决平面 Delaunay 三角剖分最坏伸缩因子长期开放问题，精确值为 1.5934986…，两种证明均经检验，数值步骤用区间算术验证。",
+        "能从主题描述自动生成并筛选研究问题，且已产出一项关于稠密检索索引检索盲区的完整研究，覆盖从构思到收尾的全流程。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41435",
+      "source": "arXiv cs.AI",
+      "channel": "ai",
+      "tags": [
+        "多智能体系统",
+        "自动定理证明",
+        "计算几何",
+        "科研自动化",
+        "cs.AI"
+      ],
+      "score": 70,
+      "published_at": "2026-12-25T02:57:07+08:00"
+    },
+    {
+      "id": "arxiv-c6e9b3ce5648",
+      "title_en": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "summary_zh": "该工作构建了受控对比实验：在规模相近的两种预训练骨干（Qwen3-VL-8B 与 Wan2.2-TI2V-5B 及其冻结文本编码器）上，分别搭配设计相同的 638M 参数流匹配动作专家，并在相同机器人演示与训练日程下训练 Q-VLA 和 W-WAM。结果显示，W-WAM 在 LIBERO、RoboTwin、RoboCasa 的 114 个任务中赢下 62 个、平局 20 个，并在三个基准的总体成功率上均更高；在扰动、真实任务和数据扩展设置下优势进一步扩大。消融表明视频监督是主要增益来源，允许动作专家在训练与推理中关注未来视频 token 还可带来额外提升。",
+      "highlights_zh": [
+        "在控制骨干、动作专家与训练数据后，W-WAM 在多数任务及三个基准的总体成功率上优于 Q-VLA。",
+        "在扰动与真实场景中优势更明显；数据加倍时 W-WAM 成功率上升，而 Q-VLA 下降。",
+        "视频监督带来 10.65 至 16.00 个百分点的增益，未来视频 token 注意力可再提升 0.50 至 4.67 个百分点。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41454",
+      "source": "arXiv cs.RO",
+      "channel": "ai",
+      "tags": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CV",
+        "机器人操作",
+        "世界模型"
+      ],
+      "score": 69,
+      "published_at": "2026-12-25T02:59:52+08:00"
+    },
+    {
+      "id": "arxiv-3d4dbfb71e0d",
+      "title_en": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "summary_zh": "该工作提出 RSIBench，用于检验 AI 智能体能否在模型权重固定时自主修改其 Agent Harness，并在未见任务上评估改进是否泛化。实验覆盖 7 个模型和 100 个任务，涉及终端、环境学习、软件工程与科学领域。结果显示 Claude Opus 5 在全部留出任务上取得 8.33 个百分点的 RSI 提升，而 GPT-5.5 的整体提升仅 0.55 个百分点且不稳定，说明必须使用留出任务评估递归自我改进。",
+      "highlights_zh": [
+        "提出 RSIBench，将 Agent Harness 修订、训练任务筛选与留出任务评估结合，形成可复现的递归自我改进测试框架。",
+        "Claude Opus 5 在全部留出任务上实现 8.33 个百分点提升，而 GPT-5.5 仅提升 0.55 个百分点，且在部分领域出现负迁移。",
+        "跨领域迁移表现因源任务与目标任务组合而异，凸显留出任务评估对判断真实泛化能力的重要性。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41450",
+      "source": "arXiv cs.CL",
+      "channel": "ai",
+      "tags": [
+        "AI Agents",
+        "递归自我改进",
+        "Benchmark",
+        "Agent Harness",
+        "泛化评估"
+      ],
+      "score": 68,
+      "published_at": "2026-12-25T02:59:37+08:00"
+    },
+    {
+      "id": "arxiv-8af189a4668a",
+      "title_en": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+      "summary_zh": "该工作提出 MO-GEPA，将 GEPA 基于 Pareto 的反射式文本演化扩展到多目标提示优化，通过 Pareto 感知的候选选择与多样性感知归档，发现并保留不同的精度—成本权衡。实验覆盖三个任务和两个开放权重模型，MO-GEPA 在多数设置下优于 MO-CAPO 与 NSGA-II-PO，并能以更低推理成本获得接近单目标 GEPA 的精度。",
+      "highlights_zh": [
+        "在三个任务、两个开放权重模型上，三种 MO-GEPA 变体在六种模型—数据集设置中的五种取得优于 MO-CAPO 和 NSGA-II-PO 的 noisy R² 与超体积表现。",
+        "多样性感知归档平均减少 36% 的提示数量，同时保留 99.2% 的训练集超体积；所选提示在 18 次测试运行中有 12 次保持非支配。",
+        "从 Pareto 前沿选取最高精度提示时，精度与单目标 GEPA 相差不超过 0.03，而推理成本降低 2.3 至 9.2 倍。"
+      ],
+      "url": "https://arxiv.org/abs/2612.41428",
+      "source": "arXiv cs.AI",
+      "channel": "ai",
+      "tags": [
+        "cs.AI",
+        "cs.LG",
+        "prompt optimization",
+        "multi-objective optimization",
+        "LLM"
+      ],
+      "score": 68,
+      "published_at": "2026-12-25T02:55:17+08:00"
+    }
+  ]
+}
