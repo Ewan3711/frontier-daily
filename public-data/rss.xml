@@ -14,20 +14,12 @@
       <pubDate>Fri, 25 Dec 2026 02:23:35 +0800</pubDate>
     </item>
     <item>
-      <title>Disease Foundation</title>
-      <link>https://arxiv.org/abs/2612.41372</link>
-      <guid isPermaLink="false">arxiv-a167bfaaae36</guid>
-      <description>针对医学视觉-语言模型因粗粒度图文对比学习而漏检仅占少数体素和少量文本词的病灶这一问题，论文提出基础模型 Disease Foundation，直接从放射报告学习病灶检测与分割。其新预训练损失将报告中的病灶描述转化为对病灶存在性、位置和范围的约束，实现无需稀缺分割掩码的体素级图文对齐监督。模型在最多 18.6 万例 3D CT 扫描及报告上训练，在 113 种病灶检测上较 RADAR 平均 AUC 提升 6%，并在下游分割、分类与报告生成任务中优于其他基础模型。</description>
-      <category>cv</category>
-      <pubDate>Fri, 25 Dec 2026 02:23:35 +0800</pubDate>
-    </item>
-    <item>
-      <title>Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots</title>
-      <link>https://arxiv.org/abs/2612.41439</link>
-      <guid isPermaLink="false">arxiv-e6a8b10cd6cd</guid>
-      <description>论文提出真实场景基准 Seasoned Place，涵盖两个房间、180 个按时间排序的会话和 362 个物体实例，提供 RGB-D、LiDAR、IMU 观测、持久实例身份、6DoF 位姿与完整网格以及解释物体变化的事件标注。五项任务分别评估场所历史的构建及其在映射、预测和事件推断中的使用。实验表明，时间信息在熟悉日常规律中支持预测，而当时间戳与事件的对应关系被打乱时，事件信息变得关键；在此条件下，向使用历史与时间信息的 LLM 基线加入事件，可将变化物体的容器识别准确率从 39.5% 提升至 79.9%，说明分别评估时间规律与活动上下文对发展“熟练”机器人十分重要。</description>
+      <title>LARGE-TRE: Robot Task Planning with Behavior Trees through Large Language Model Fine-Tuning and Genetic Programming</title>
+      <link>https://arxiv.org/abs/2612.45266</link>
+      <guid isPermaLink="false">arxiv-db0777c8904d</guid>
+      <description>本文提出 LARGE-TRE 框架，将大语言模型与遗传编程结合，从自然语言指令自动生成基于行为树的机器人任务规划，并打通了规划生成、评估、改进、高适应度样本收集与模型微调的自动化闭环。在复杂度递增的仿真移动操作任务中，该方法可在数秒内产出高适应度规划，而基线方法需数百秒；微调后的模型还能泛化到更复杂的未见场景并在多种不确定性下稳定运行，生成的规划已在物理仿真中成功执行。</description>
       <category>embodied</category>
-      <pubDate>Fri, 25 Dec 2026 02:58:21 +0800</pubDate>
+      <pubDate>Tue, 29 Dec 2026 01:59:54 +0800</pubDate>
     </item>
     <item>
       <title>Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots</title>
@@ -41,73 +33,57 @@
       <title>commaai/openpilot</title>
       <link>https://github.com/commaai/openpilot</link>
       <guid isPermaLink="false">github-2672a2c60431</guid>
-      <description>openpilot 是 comma.ai 开源的机器人操作系统，目前可为 300 多款受支持车型提供升级版驾驶辅助功能。该项目以开源方式实现了一套完整的感知、规划与控制软件栈，可供学术和工程研发人员复现与二次开发。</description>
+      <description>openpilot 是一个面向机器人系统的开源操作系统，目前可为 300 多款受支持车型升级驾驶辅助功能。该项目将机器人操作系统理念应用于量产车，为 ADAS 研究与工程实践提供了可复用的开源参考实现。</description>
       <category>opensource</category>
-      <pubDate>Mon, 28 Dec 2026 06:03:41 +0800</pubDate>
+      <pubDate>Wed, 30 Dec 2026 06:18:27 +0800</pubDate>
     </item>
     <item>
-      <title>Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions</title>
-      <link>https://arxiv.org/abs/2612.41457</link>
-      <guid isPermaLink="false">arxiv-6cb4a3ce874d</guid>
-      <description>该综述在基础模型时代重新审视场景图的价值，覆盖图像、文本、视频、3D 场景与 4D 序列，分析其时空表示、下游任务支持、构建方式与评估方法。作者提出“状态充分性”视角，逐任务检验场景图是否保留所需全部信息，并指出跨观测实体关联、状态更新以及自估计场景图在动作下变化的预测仍是开放问题。结论认为，当内容需要独立于基础模型核查、跨时间查询、编辑或跨任务复用时，显式场景图仍值得维护，但现有评估缺少跨视角一致性与更新正确性的标准协议。</description>
+      <title>Evo4D: Agentic Evolution of Seen &amp; Unseen 4D Worlds for Video Generation</title>
+      <link>https://arxiv.org/abs/2612.45392</link>
+      <guid isPermaLink="false">arxiv-cbbb9b98a2ca</guid>
+      <description>Evo4D 提出一种智能体框架，将世界显式表示为 Blender 中可执行的 4D 场景程序：从首帧与提示重建可见三维场景、补全未观测区域，并通过脚本化运动与物理模拟推演时序动态，再由评审智能体闭环修正。虚拟相机沿目标轨迹渲染代理视频，交由现成视频模型生成具备相机控制的高保真画面，使离屏事件与多视角观测保持时空一致。作者同时提出 GloMo-Bench，评测全局物体运动下的画外世界演化，并在 STEVO-Bench 与 GloMo-Bench 的单视角和多视角设置上取得领先表现。</description>
       <category>cv</category>
-      <pubDate>Fri, 25 Dec 2026 02:59:57 +0800</pubDate>
+      <pubDate>Tue, 29 Dec 2026 02:59:52 +0800</pubDate>
     </item>
     <item>
-      <title>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</title>
-      <link>https://arxiv.org/abs/2612.41456</link>
-      <guid isPermaLink="false">arxiv-4fc956be8bcb</guid>
-      <description>提出原生多模态大模型 Uspace，在单次因果前向中统一流式空间推理与 3D 重建：预测头直接从隐藏状态解码每帧稠密深度和相机位姿，同一状态用于回答问题并决定响应时机，无需外部几何模块。为增强跨帧对应，引入 StreamLink 在视觉编码器早期进行时序建模并链接历史帧。实验显示 Uspace-4B 在 Co3Dv2 位姿上匹配 CUT3R，在 KITTI 视频深度上超越 CUT3R，VSI-Bench 达 74.2，Stream3D-Bench 回答时机准确率 96.1%，单 GPU 每帧约 33 ms，表明 3D 重建与空间推理可由单一 MLLM 完成。</description>
+      <title>Subsecond Structure from Motion: From Photos to Trained Gaussians in About One Second</title>
+      <link>https://arxiv.org/abs/2612.45186</link>
+      <guid isPermaLink="false">arxiv-63595d0fa64c</guid>
+      <description>该工作提出一个全 GPU 批处理的运动恢复结构（SfM）系统，将图像解码到光束法平差等几乎全部计算放在 GPU 上以大批次运行，仅使用 SIFT、五点法、旋转平均、凸位置估计和稠密 Schur 补光束法平差等经典组件，不依赖学习方法。在 Mip-NeRF 360 的 9 个场景上，从照片文件恢复相机位姿平均耗时 0.42 秒（RTX 4090）；结合 InstantGS 可在 13 个标准场景上平均 0.95 秒完成从照片到训练好的高斯模型，较高质量设置下为 1.81 秒。该结果显著加速从照片到三维高斯模型的端到端流程，并提供开源代码。</description>
       <category>cv</category>
-      <pubDate>Fri, 25 Dec 2026 02:59:56 +0800</pubDate>
-    </item>
-    <item>
-      <title>PixRenderer: VAE-Free Streaming Generative Reference Rendering</title>
-      <link>https://arxiv.org/abs/2612.41443</link>
-      <guid isPermaLink="false">arxiv-eb7317ff4b39</guid>
-      <description>PixRenderer 是一种 5B 参数、无需 3D VAE 的流式生成式参考渲染器，通过随机改变参考颜色来学习几何结构并复用编码结构，同时允许用户设定参考遵循强度；输出端使用特征耦合流式解码器将冻结主干内部特征直接映射为像素并跨时间融合以保持运动平滑。在整体质量与带 3D VAE 的同构模型相当的情况下，它在单 GPU 上速度提升 2 倍、峰值显存降低近一半、响应快 2.3 倍，并在双工作站 GPU 上达到 25.65 FPS 实时运行。该方法在通用渲染、长时程推演和几何冲突控制上优于同类规模流式渲染器，表明速度不必以质量或可控性为代价。</description>
-      <category>cv</category>
-      <pubDate>Fri, 25 Dec 2026 02:59:08 +0800</pubDate>
-    </item>
-    <item>
-      <title>WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity</title>
-      <link>https://arxiv.org/abs/2612.41293</link>
-      <guid isPermaLink="false">arxiv-b514763b8710</guid>
-      <description>WorldGPT 是一个基于几何约束的视频合成框架，并配套构建了包含超过 2.4 万个样本的数据集，用于学习和评估文本保持、手部保持与场景重访时的外观一致性。方法通过区域感知的流匹配监督强化小尺度关键结构，并利用几何寻址的外观记忆与有效性过滤，在无需从生成图像重新估计几何的情况下复用历史外观。相比原始 Wan 控制模型，手部关键点 PCK 和文本精确匹配准确率分别提升 21.27 和 10.35 个百分点，静态与动态场景的跨片段 RGB 平均绝对误差分别降低 64.9% 和 62.0%。</description>
-      <category>cv</category>
-      <pubDate>Fri, 25 Dec 2026 01:28:07 +0800</pubDate>
-    </item>
-    <item>
-      <title>Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation</title>
-      <link>https://arxiv.org/abs/2612.41358</link>
-      <guid isPermaLink="false">arxiv-89b13bcc7125</guid>
-      <description>本文针对基于 3D 高斯泼溅的 3D 场景分割中，二维伪标签跨视角不一致以及 α 混合导致像素特征判别力下降的问题，提出 Group-Splat 方法。该方法将每个高斯特征向量量化到可学习码本中最近的原型，并施加正交约束，使每个高斯明确归属于单一实例组；同时在射线层面鼓励沿射线的高斯共享同一组，以减轻渲染时的特征混合，并采用抗噪声的训练目标提升对不完美伪标签的鲁棒性。实验表明该方法在噪声伪标签监督下取得最先进的分割性能。</description>
-      <category>cv</category>
-      <pubDate>Fri, 25 Dec 2026 02:11:28 +0800</pubDate>
-    </item>
-    <item>
-      <title>DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos</title>
-      <link>https://arxiv.org/abs/2612.41409</link>
-      <guid isPermaLink="false">arxiv-f6477ccc7d4b</guid>
-      <description>DaCapo 提出一种端到端、无需掩码与姿态骨架的视频角色替换框架，通过稀疏锚定与流式合成，在单个 DiT 上以统一 IC-LoRA 实现参考引导的身份锚定与源引导的时序传播，从而把短视频片段上的训练扩展到分钟级长视频替换。方法结合反向配对真实监督、历史腐蚀与周期性锚点刷新缓解曝光偏差，并以四步 DMD、阶段对齐历史条件与波前调度实现流水线填满后每轮并发前向输出一个视频块，达到 768p 实时生成。该工作为长时程、实时视频角色替换提供了可行的统一方案。</description>
-      <category>cv</category>
-      <pubDate>Fri, 25 Dec 2026 02:44:24 +0800</pubDate>
+      <pubDate>Tue, 29 Dec 2026 01:22:37 +0800</pubDate>
     </item>
     <item>
       <title>commaai/openpilot</title>
       <link>https://github.com/commaai/openpilot</link>
       <guid isPermaLink="false">github-2672a2c60431</guid>
-      <description>openpilot 是 comma.ai 开源的机器人操作系统，目前可为 300 多款受支持车型升级驾驶辅助系统。该项目面向量产车提供开放、可复现的 ADAS 软件栈，对自动驾驶与机器人系统研究具有较高参考价值。</description>
+      <description>openpilot 是 comma.ai 开源的机器人操作系统，目前可为 300 多款受支持车型提供升级版驾驶辅助功能。该项目以开源方式实现了一套完整的感知、规划与控制软件栈，可供学术和工程研发人员复现与二次开发。</description>
       <category>opensource</category>
-      <pubDate>Sat, 26 Dec 2026 06:29:16 +0800</pubDate>
+      <pubDate>Mon, 28 Dec 2026 06:03:41 +0800</pubDate>
     </item>
     <item>
-      <title>AtsushiSakai/PythonRobotics</title>
-      <link>https://github.com/AtsushiSakai/PythonRobotics</link>
-      <guid isPermaLink="false">github-963870e50644</guid>
-      <description>PythonRobotics 是 AtsushiSakai 维护的开源项目，汇集了机器人学常用算法的 Python 示例代码，并配有系统化的教材式讲解。内容覆盖定位与建图、路径规划、轨迹跟踪、自动驾驶与自主导航等方向，代码配有动画可视化演示。该仓库适合作为机器人算法学习、教学与快速原型验证的参考资源。</description>
+      <title>Beyond Invariance: Learning Typed Multiview Representations</title>
+      <link>https://arxiv.org/abs/2612.45388</link>
+      <guid isPermaLink="false">arxiv-4357ba55b848</guid>
+      <description>该工作针对多视角表示中强制跨视角特征不变会抑制视角相关几何信息的问题，提出类型化多视角表示，将不变特征与等变特征显式分离。方法基于 DINOv3 学习标量、向量和张量特征，使其按 SO(3) 的不同表示方式变换，并结合不变特征的稠密对应监督与等变特征的 Procrustes 旋转监督进行训练。在点对应、语义分割、表面法向预测和主曲率各向异性估计任务上，实验表明显式建模几何变换性质可在保持多视角一致性的同时提升三维理解能力。</description>
+      <category>cv</category>
+      <pubDate>Tue, 29 Dec 2026 02:59:09 +0800</pubDate>
+    </item>
+    <item>
+      <title>SPARSE: Training-Free Splat Pruning And Merging with Ray and Spatial Error Bounds</title>
+      <link>https://arxiv.org/abs/2612.45159</link>
+      <guid isPermaLink="false">arxiv-d4cd5628502b</guid>
+      <description>该工作提出 SPARSE，一种无需训练或微调的三维高斯泼溅（3DGS）场景压缩方法，通过剪枝低贡献图元并将可见邻域合并为矩匹配高斯，在给定相机位姿和原语预算下直接生成精简场景。方法利用混合权重覆盖度确定剪枝数量，并以不透明度和颜色场变化界关联渲染误差，用矩匹配最小化空间场界的 KL 形状项。在 3DGS-MCMC 场景仅保留 10% 原语时，SPARSE 在 Mip-NeRF 360、Tanks &amp; Temples 和 Deep Blending 上分别比最强免训练基线提升 1.3、1.1 和 1.6 dB PSNR，为 3DGS 部署压缩提供了有效且实用的方案。</description>
+      <category>cv</category>
+      <pubDate>Tue, 29 Dec 2026 01:05:15 +0800</pubDate>
+    </item>
+    <item>
+      <title>RemiFM/USB-LiDAR-VL53L9</title>
+      <link>https://github.com/RemiFM/USB-LiDAR-VL53L9</link>
+      <guid isPermaLink="false">github-5d77f77386ad</guid>
+      <description>该项目是一个开源硬件设计（含 KiCad 原理图/PCB 源文件），实现了一款 USB 外设：将 VL53L9 飞行时间传感器（dToF 三维 LiDAR）与 6 轴 IMU 集成到同一块板卡上，通过 USB 与主机通信。它为机器人、三维感知与 SLAM 等研究场景提供了一个低成本、易于复现的传感器模块方案。</description>
       <category>opensource</category>
-      <pubDate>Tue, 22 Dec 2026 04:02:15 +0800</pubDate>
+      <pubDate>Tue, 29 Dec 2026 23:04:21 +0800</pubDate>
     </item>
     <item>
       <title>AtsushiSakai/PythonRobotics</title>
@@ -124,6 +100,14 @@
       <description>提出环境感知动作描述任务：基于预扫描静态3D环境中的动作数据，在推理时无需第一人称视频，回答用户动作与交互问题。方法 Allo3DLM 通过动作-环境编码器建模动作与周围环境的空间和语义耦合，并利用基于判定的直接偏好优化中的声明核对配对选择提升描述正确性、减少幻觉。无需视频仍取得与视频方法相当或更优表现，BERT-F1 最高提升5.9%、CIDEr 提升5.3%，LLM评审得分最高，人工评分提升4.8%。</description>
       <category>cv</category>
       <pubDate>Fri, 25 Dec 2026 02:05:32 +0800</pubDate>
+    </item>
+    <item>
+      <title>AtsushiSakai/PythonRobotics</title>
+      <link>https://github.com/AtsushiSakai/PythonRobotics</link>
+      <guid isPermaLink="false">github-963870e50644</guid>
+      <description>PythonRobotics 是一个开源的机器人算法示例代码库，同时配套教材式讲解，用 Python 实现各类经典机器人算法。项目覆盖路径规划、定位与滤波、控制、移动机器人运动学、自主驾驶与导航等模块，多数示例附带仿真与动画演示，便于读者直接运行验证。作为教学与原型验证资源，它降低了机器人算法入门与复现的门槛。</description>
+      <category>opensource</category>
+      <pubDate>Tue, 29 Dec 2026 04:02:15 +0800</pubDate>
     </item>
     <item>
       <title>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</title>
@@ -150,14 +134,6 @@
       <pubDate>Fri, 25 Dec 2026 02:44:24 +0800</pubDate>
     </item>
     <item>
-      <title>Allo3DLM: Video-Free Motion Captioning in the Context of Environment</title>
-      <link>https://arxiv.org/abs/2612.41351</link>
-      <guid isPermaLink="false">arxiv-626589dcbc34</guid>
-      <description>该研究提出“环境感知动作描述”任务：在预先扫描的静态三维环境中，仅利用人体运动数据与静态环境点云（推理阶段不使用第一视角视频）来回答关于用户动作与交互的问题。方法 Allo3DLM 通过运动—环境编码器建模动作与周围环境的时空与语义耦合，并采用基于裁判模型的直接偏好优化，配合“有依据支撑的成对样本选择”（优先选取其中论断能被其他采样描述支持的样本）来提升描述准确性、抑制幻觉。实验显示，在无视频输入的情况下，其表现与视频方法相当或更优，在 BERT-F1 上最高提升 5.9%、CIDEr 提升 5.3%，LLM 裁判评分最高，人工评估评分较对比基线提升 4.8%。</description>
-      <category>cv</category>
-      <pubDate>Fri, 25 Dec 2026 02:05:32 +0800</pubDate>
-    </item>
-    <item>
       <title>Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation</title>
       <link>https://arxiv.org/abs/2612.41358</link>
       <guid isPermaLink="false">arxiv-89b13bcc7125</guid>
@@ -174,28 +150,28 @@
       <pubDate>Fri, 25 Dec 2026 02:59:08 +0800</pubDate>
     </item>
     <item>
+      <title>MonSobel: Quantum-Assisted Sobel Edge Detection on NISQ Hardware</title>
+      <link>https://arxiv.org/abs/2612.45283</link>
+      <guid isPermaLink="false">arxiv-d89a3334a17b</guid>
+      <description>提出 MonSobel，一种基于角度编码量子电路的量子辅助 Sobel 边缘检测方法，可在单个电路中并行计算图像区域内所有像素的梯度，并通过图像分块适配 NISQ 硬件的有限电路深度。该方法在理想态矢量模拟及三台 IBM Heron 量子处理器上进行了验证；2x2 分块重建梯度的残差标准差约为 0.05（理想模拟约为 0.03），64x64 测试图像的 SSIM 为 0.82、PSNR 为 24.4 dB（理想模拟分别为 0.90 和 29.8 dB）。尽管尚未超越经典 Sobel 算子，结果显示了随着容错量子硬件成熟，实现全图像量子 Sobel 处理的可行路径。</description>
+      <category>cv</category>
+      <pubDate>Tue, 29 Dec 2026 02:07:10 +0800</pubDate>
+    </item>
+    <item>
+      <title>Pre-training, Learning Rate and Annotation Budget in Amodal Instance Segmentation: A Controlled Study on Apples and Broccoli</title>
+      <link>https://arxiv.org/abs/2612.45179</link>
+      <guid isPermaLink="false">arxiv-c5ccc53b62ec</guid>
+      <description>该研究以苹果和西兰花为对象，通过控制变量实验检验预训练来源、学习率与标注预算对非模态（amodal）实例分割的影响。作者将 KINS、含显式苹果类别的 COCOA-cls 与通用 ImageNet 三种初始化，与四种标注预算、两种学习率和三个训练子集交叉训练，并按 ORCNN 苹果基线的协议以边界框 IoU 0.5 下的检测 F1 评分。结果表明学习率是此前的混淆因素：匹配学习率后三种初始化差异基本消失，ImageNet 初始化即可达到 0.8860 F1 与 0.8446 的非模态掩码 IoU，说明在这两种作物与相应预算下可跳过非模态预训练；但在西兰花数据集上该结论未能复现。</description>
+      <category>cv</category>
+      <pubDate>Tue, 29 Dec 2026 01:19:11 +0800</pubDate>
+    </item>
+    <item>
       <title>Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions</title>
       <link>https://arxiv.org/abs/2612.41457</link>
       <guid isPermaLink="false">arxiv-6cb4a3ce874d</guid>
       <description>这篇综述重新审视多模态基础模型时代的场景图研究，梳理图像、文本、视频、3D 场景与 4D 时序场景图的构建方式、时空表示能力及其对下游任务的支撑作用。作者提出以“状态充分性”作为判据，逐一检验场景图是否保留了任务所需的全部信息，并指出在少数受控对比中，仅读取场景图的模型表现低于直接读取原始输入的模型。结论认为，对于需要独立于基础模型进行核验、跨时间查询、编辑或跨任务复用的内容，显式场景图仍具维护价值。</description>
       <category>cv</category>
       <pubDate>Fri, 25 Dec 2026 02:59:57 +0800</pubDate>
-    </item>
-    <item>
-      <title>geezacoleman/OpenWeedLocator</title>
-      <link>https://github.com/geezacoleman/OpenWeedLocator</link>
-      <guid isPermaLink="false">github-5f39471fdc3f</guid>
-      <description>该项目是一款面向作物行内与休耕地场景的开源、低成本图像杂草检测装置。它提供可自行搭建和二次开发的软硬件方案，便于科研人员与农业生产者以较低成本部署精准除草技术。对开源农业机器人、田间计算机视觉和杂草智能识别研究具有参考价值。</description>
-      <category>opensource</category>
-      <pubDate>Wed, 23 Dec 2026 22:42:09 +0800</pubDate>
-    </item>
-    <item>
-      <title>microsoft/farmvibes-ai</title>
-      <link>https://github.com/microsoft/farmvibes-ai</link>
-      <guid isPermaLink="false">github-f2de2a677896</guid>
-      <description>微软开源项目 FarmVibes.AI，提供面向农业与可持续发展的多模态地理空间机器学习模型。该资源聚焦多模态地理空间数据分析，可供农业遥感、地理空间分析与可持续农业相关研究参考和复用。</description>
-      <category>opensource</category>
-      <pubDate>Tue, 22 Dec 2026 11:25:00 +0800</pubDate>
     </item>
     <item>
       <title>RemiFM/USB-LiDAR-VL53L9</title>
@@ -217,33 +193,57 @@
       <title>growingdatafoundation/awesome-agriculture</title>
       <link>https://github.com/growingdatafoundation/awesome-agriculture</link>
       <guid isPermaLink="false">github-27e05cdee25a</guid>
-      <description>该仓库是一个面向农业、耕作与园艺领域的开源技术资源汇总清单，集中收录相关工具、项目与资料。其价值在于帮助科研人员和开发者快速检索农业开源生态中的可用资源，降低信息搜集成本。</description>
+      <description>该项目是 GitHub 上的 awesome-agriculture 开源资源清单，汇集农业、耕作与园艺领域的开源技术。内容以清单形式整合相关工具与项目，便于科研人员和开发者快速检索与参考。其价值在于降低农业开源技术的发现成本，促进跨领域技术复用与协作。</description>
       <category>opensource</category>
-      <pubDate>Thu, 24 Dec 2026 10:23:27 +0800</pubDate>
+      <pubDate>Sat, 26 Dec 2026 12:21:26 +0800</pubDate>
     </item>
     <item>
-      <title>szenergy/awesome-lidar</title>
-      <link>https://github.com/szenergy/awesome-lidar</link>
-      <guid isPermaLink="false">github-eec99f5171c8</guid>
-      <description>这是一个汇总激光雷达相关资源的开源 Awesome 列表，涵盖激光雷达厂商、数据集、点云处理算法、点云框架与仿真器。该列表便于研究者快速定位点云感知与自动驾驶领域的关键工具和数据来源，具有较高的检索与参考价值。</description>
+      <title>geezacoleman/OpenWeedLocator</title>
+      <link>https://github.com/geezacoleman/OpenWeedLocator</link>
+      <guid isPermaLink="false">github-5f39471fdc3f</guid>
+      <description>OpenWeedLocator 是一个开源、低成本的图像杂草检测装置项目，面向作物行间（in-crop）与休耕（fallow）两类田间场景。该项目以图像传感为核心，把硬件与软件方案开放给使用者，为精准除草与田间表型研究提供可自行组装、成本可控的工具。</description>
       <category>opensource</category>
-      <pubDate>Mon, 21 Dec 2026 18:52:05 +0800</pubDate>
+      <pubDate>Wed, 23 Dec 2026 22:42:09 +0800</pubDate>
     </item>
     <item>
-      <title>RemiFM/USB-LiDAR-VL53L9</title>
-      <link>https://github.com/RemiFM/USB-LiDAR-VL53L9</link>
-      <guid isPermaLink="false">github-5d77f77386ad</guid>
-      <description>该项目提供一个基于 VL53L9 飞行时间传感器（dToF 3D LiDAR）和六轴 IMU 的 USB 外设硬件设计，并开源了相关原理图与 PCB 文件。其价值在于为 3D 深度感知与惯性测量融合提供可复现的低成本硬件参考，便于科研与工程原型开发。</description>
+      <title>LiteFarmOrg/LiteFarm</title>
+      <link>https://github.com/LiteFarmOrg/LiteFarm</link>
+      <guid isPermaLink="false">github-890d81f5d13c</guid>
+      <description>LiteFarm 是一个由社区主导的非营利性开源数字平台项目，代码托管于 GitHub。该平台旨在连接农民与科研人员，对农业系统的社会、环境与经济产出开展参与式评估。作为开源工具，它为可持续农业与有机农业的数据采集和评估提供了可复用的技术基础。</description>
       <category>opensource</category>
-      <pubDate>Tue, 22 Dec 2026 08:11:16 +0800</pubDate>
+      <pubDate>Tue, 29 Dec 2026 02:56:20 +0800</pubDate>
     </item>
     <item>
-      <title>ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies</title>
-      <link>https://arxiv.org/abs/2612.41434</link>
-      <guid isPermaLink="false">arxiv-c1065b3fae5d</guid>
-      <description>该工作提出 ProDigi，一种面向双臂灵巧操作的智能体策略，可基于相机图像和关节测量规划 Proception 1 机器人全部 57 个关节的每秒运动，并通过视觉反馈观察结果。作者还构建了 RoboLab-Dex 仿真基准，将 Proception 1 置于 RoboLab-120 的 120 项任务中；ProDigi 解决 91.7% 的任务，经评分修正后达 94.2%，高于原基准最佳已发表结果 89.2%。消融实验表明预备阶段和可动腰部贡献最大，且更强模型比增加推理更有效；实体机器人上五类任务共 15 次试验零样本成功 12 次。</description>
+      <title>VineVision: Mobile Multi-Camera Crop Monitoring for Mid-Size Greenhouse Tomato Production</title>
+      <link>https://arxiv.org/abs/2612.44081</link>
+      <guid isPermaLink="false">arxiv-6cfcc4acbcef</guid>
+      <description>VineVision 是一套面向中型温室番茄生产的移动式多相机作物监测系统，通过小车桅杆集成 1 台 RGB-D 相机与 3 台 RGB 相机，利用两个目标检测器分别识别番茄成熟度与花朵发育阶段，并结合中心相机深度信息与球形建模估算单果质量。初步实验中，倾斜四相机阵列的果实检测召回率达 85%，高于四相机垂直堆叠的 79% 和仅中心相机的 71%；验证集上果实成熟度与花朵阶段的 mAP50 分别为 91.93% 和 90.20%，30 个番茄中有 27 个（90%）的质量估算误差在 5% 以内。该系统无需对温室进行永久改造，可为中型温室提供行级作物汇总信息，有助于降低人工计数依赖并提升产量预测精度。</description>
+      <category>smart_agri</category>
+      <pubDate>Mon, 28 Dec 2026 09:18:52 +0800</pubDate>
+    </item>
+    <item>
+      <title>$η_0$-RL Towards General Embodied Intelligence</title>
+      <link>https://arxiv.org/abs/2612.45317</link>
+      <guid isPermaLink="false">arxiv-c8d3a82c2611</guid>
+      <description>该工作提出 η₀-RL，一种基于 Qwen3.8-27B、仅通过仿真强化学习与可验证奖励训练、无需人类示范的通用机器人使用智能体（RUA）。方法将机器人操作视为可通过感知、代码和工具解决的原生智能体任务，并借助透明机器人环境与自动轨迹审计，让强化学习协调模型的推理、编程与控制先验。实验显示，其多仿真器成功率由 11.2% 提升至 79.3%，可零样本泛化至扰动、编码框架、未见仿真器及实体机器人平台，并展现物理自调试能力。</description>
       <category>embodied</category>
-      <pubDate>Fri, 25 Dec 2026 02:57:01 +0800</pubDate>
+      <pubDate>Tue, 29 Dec 2026 02:29:10 +0800</pubDate>
+    </item>
+    <item>
+      <title>PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents</title>
+      <link>https://arxiv.org/abs/2612.45377</link>
+      <guid isPermaLink="false">arxiv-36f2327aa497</guid>
+      <description>该文提出 PodeRUA，一种以代码为每个环节载体的机器人使用智能体（RUA）。其 2B 视觉语言模型 PodeRUA-2B 无需外部检测器或前沿大模型，每轮直接生成 Python 单元，预测相机二维位置和三维偏移，作为包含状态管理、三维视觉求解和运动控制三大模块、共九项原语的 harness 参数；训练数据也由代码引擎从离线仿真轨迹自动生成，并借助小词表、8 位量化和基于代码模板的推测解码把每轮推理延迟从 1.17 秒降至 0.22 秒。在 82 个任务上，LIBERO 达到 90.2%，LIBERO-PRO 扰动套件保留 58.7%（对比端到端策略至多 50.0%），双臂 RoboDojo 达到 30.1%（对比 π0.5 的 6.9%），真实 Franka 机械臂三任务成功率 84.4%。</description>
+      <category>embodied</category>
+      <pubDate>Tue, 29 Dec 2026 02:57:20 +0800</pubDate>
+    </item>
+    <item>
+      <title>OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents</title>
+      <link>https://arxiv.org/abs/2612.45239</link>
+      <guid isPermaLink="false">arxiv-12eb035acef6</guid>
+      <description>提出 OmniRUA 统一混合视觉语言模型，面向实时全双工机器人使用智能体，将连续监测、原生语音打断和有界记忆整合到单一模型中。方法结合词汇锚定语音桥、token 门控适配器、中层早退与异步 KV 回填，以及 O(1) 分层记忆和打断回滚，缓解语音训练不稳定、KV 缓存不完整与误报未说词等问题。实验表明其在噪声双语音频测试中优于外部 ASR 管线，8K token 前景预填充加速 3.8-5.8 倍，单张 RTX 5090 上 9B 模型以 27-35 Hz 监测并在 57-85 ms 内发出机械臂停止指令，六项实时桌面任务成功率达 86.7%-100%。</description>
+      <category>embodied</category>
+      <pubDate>Tue, 29 Dec 2026 01:47:35 +0800</pubDate>
     </item>
   </channel>
 </rss>
